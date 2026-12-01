@@ -121,6 +121,20 @@ dialog#cart[open]{display:flex}
 .bt:disabled{opacity:.4;cursor:not-allowed}
 .ic button.on::after{content:"";position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#3f9b6a}
 .pd{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
+.oc{text-align:left;border:1px solid var(--line);padding:14px 16px;margin-top:12px}
+.oc .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.oc .t b{font:400 24px "Cormorant Garamond",Georgia,serif;letter-spacing:.1em}
+.oc .t span{color:var(--mut);font-size:12px}
+.oc .it{margin:6px 0 0;color:var(--mut);font-size:14px}
+.pg{display:flex;gap:4px;margin:12px 0 6px}
+.pg i{flex:1;height:3px;background:var(--line);display:block}
+.pg i.on{background:var(--ink)}
+.oc .os{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.oc .ds{margin:4px 0 0;color:var(--mut);font-size:13px}
+.oc .en{margin:8px 0 0;font-size:14px}
+.oc.cx .os{color:var(--mut)}
+.ph2{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -181,7 +195,7 @@ dialog#cart[open]{display:flex}
 <p class="nt" id="cm" role="status"></p>
 <p class="nt" style="margin:8px 0">Primeira compra: 5% de desconto, confirmado pela K Lume no WhatsApp.</p>
 <div class="res" id="res" role="status"><p>Código do seu pedido</p><div class="cd" id="cd"></div>
-<a class="bt" id="wa" target="_blank" rel="noopener" style="margin-top:16px">ENVIAR PERSONALIZAÇÃO NO WHATSAPP</a></div></div>
+<a class="bt" id="wa" target="_blank" rel="noopener" style="margin-top:16px">ENVIAR PERSONALIZAÇÃO NO WHATSAPP</a><button class="lk" id="acp" style="display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:4px">Acompanhar meu pedido</button></div></div>
 </dialog>
 
 <dialog id="login" aria-label="Minha conta">
@@ -194,7 +208,7 @@ dialog#cart[open]{display:flex}
 <p class="nt" id="lm" role="status"></p>
 <button class="lk" id="tg">Ainda não tem conta? Criar conta</button><br><button class="lk" id="fg">Esqueci a senha</button>
 </div>
-<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div id="ped" style="text-align:left;margin:14px 0"></div><a class="bt" id="adm" href="admin.html" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
+<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div class="ph2"><b style="font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Meus pedidos</b><button class="lk" id="atu" style="margin:0">Atualizar</button></div><div id="ped" style="text-align:left;margin:0 0 14px"></div><a class="bt" id="adm" href="admin.html" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
 <button class="lk" id="lx">Fechar</button>
 </dialog>
 
@@ -305,11 +319,25 @@ const traduz=m=>/Invalid login/i.test(m)?"E-mail ou senha incorretos.":/already 
 const msg=t=>{$("#lm").textContent=t};
 function setModo(m){modo=m;const c=m==="criar";$("#aT").textContent=c?"Criar conta":"Entrar";$("#fN").hidden=!c;$("#lgo").textContent=c?"CRIAR CONTA":"ENTRAR";$("#tg").textContent=c?"Já tem conta? Entrar":"Ainda não tem conta? Criar conta";$("#lp").autocomplete=c?"new-password":"current-password"}
 function abrirAuth(){setModo("entrar");msg(sb?"":"O site ainda não está conectado ao banco de dados.");$("#vAuth").hidden=false;$("#vConta").hidden=true;if(!$("#login").open)$("#login").showModal();$("#le").focus()}
-async function abrirConta(){
- $("#vAuth").hidden=true;$("#vConta").hidden=false;$("#cE").textContent=user.email;$("#adm").hidden=!ehAdmin(user);$("#ped").innerHTML="";$("#login").showModal();
- const r=await sb.from("pedidos").select("codigo,status,created_at").order("created_at",{ascending:false}).limit(10);
- $("#ped").innerHTML=(r.data&&r.data.length)?"<b>Meus pedidos</b>"+r.data.map(p=>`<div class="pd"><span>${p.codigo}</span><span>${ST[p.status]||p.status} · ${new Date(p.created_at).toLocaleDateString("pt-BR")}</span></div>`).join(""):'<p class="nt">Você ainda não fez nenhum pedido.</p>';
+const STEPS=["orcamento","confirmado","producao","cura","pronto","entregue"];
+const STD={orcamento:"Recebemos o seu pedido. A Karen vai confirmar os detalhes com você no WhatsApp.",confirmado:"Pedido confirmado.",producao:"Suas velas estão sendo feitas.",cura:"As velas estão em cura, descansando para liberar o melhor aroma.",pronto:"Pronto! Combine a entrega com a Karen no WhatsApp.",entregue:"Pedido entregue. Obrigada!",cancelado:"Pedido cancelado."};
+const escH=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function carregarPedidos(){
+ $("#ped").innerHTML='<p class="nt">Carregando…</p>';
+ const r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}).limit(20);
+ if(r.error){$("#ped").innerHTML='<p class="nt">Não foi possível carregar os seus pedidos agora.</p>';return}
+ $("#ped").innerHTML=(r.data&&r.data.length)?r.data.map(p=>{
+  const i=STEPS.indexOf(p.status),cx=p.status==="cancelado",
+   its=(p.pedido_itens||[]).map(x=>`${x.quantidade}× ${escH(x.produtos?x.produtos.nome:"vela")}`).join(", "),
+   ent=p.data_entrega&&!cx&&p.status!=="entregue"?`<p class="en">Entrega prevista: <b>${new Date(p.data_entrega+"T00:00:00").toLocaleDateString("pt-BR")}</b></p>`:"";
+  return `<div class="oc${cx?" cx":""}"><div class="t"><b>${escH(p.codigo)}</b><span>${new Date(p.created_at).toLocaleDateString("pt-BR")}</span></div>${its?`<p class="it">${its}</p>`:""}${cx?"":`<div class="pg" aria-hidden="true">${STEPS.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>`}<div class="os">${ST[p.status]||escH(p.status)}${cx?"":` · etapa ${i+1} de 6`}</div><p class="ds">${STD[p.status]||""}</p>${ent}</div>`}).join(""):'<p class="nt">Você ainda não fez nenhum pedido.</p>';
 }
+async function abrirConta(){
+ $("#vAuth").hidden=true;$("#vConta").hidden=false;$("#cE").textContent=user.email;$("#adm").hidden=!ehAdmin(user);$("#ped").innerHTML="";if(!$("#login").open)$("#login").showModal();
+ await carregarPedidos();
+}
+$("#atu").onclick=carregarPedidos;
+$("#acp").onclick=()=>{$("#cart").close();if(user)abrirConta()};
 $("#lgn").onclick=()=>user?abrirConta():abrirAuth();
 $("#tg").onclick=()=>{setModo(modo==="criar"?"entrar":"criar");msg("")};
 $("#lx").onclick=()=>$("#login").close();
