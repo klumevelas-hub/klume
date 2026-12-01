@@ -135,6 +135,7 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 .oc .en{margin:8px 0 0;font-size:14px}
 .oc.cx .os{color:var(--mut)}
 .ph2{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.dsc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:13px;line-height:1.4;margin:-4px 2px 10px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -179,7 +180,7 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 <a class="wf" id="wf" target="_blank" rel="noopener">WhatsApp</a>
 
 <dialog id="dlg">
-<h3 id="dN"></h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">vela aromática artesanal</p>
+<h3 id="dN"></h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">vela aromática artesanal</p><p class="nt" id="dD" style="margin:10px 0 0;min-height:0" hidden></p>
 <label for="tam">Tamanho</label><select class="fi" id="tam"><option value="100">100 g · R$ 35,00</option><option value="60">60 g · R$ 25,00</option><option value="40">40 g · R$ 15,00</option></select>
 <label for="q">Quantidade</label>
 <div class="qty"><button id="mn" aria-label="Diminuir">−</button><input id="q" type="number" min="1" value="1" inputmode="numeric"><button id="pl" aria-label="Aumentar">+</button></div>
@@ -208,7 +209,7 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 <p class="nt" id="lm" role="status"></p>
 <button class="lk" id="tg">Ainda não tem conta? Criar conta</button><br><button class="lk" id="fg">Esqueci a senha</button>
 </div>
-<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div class="ph2"><b style="font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Meus pedidos</b><button class="lk" id="atu" style="margin:0">Atualizar</button></div><div id="ped" style="text-align:left;margin:0 0 14px"></div><a class="bt" id="adm" href="admin.html?v=3" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
+<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div class="ph2" id="ph2"><b style="font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Meus pedidos</b><button class="lk" id="atu" style="margin:0">Atualizar</button></div><div id="ped" style="text-align:left;margin:0 0 14px"></div><a class="bt" id="adm" href="admin.html?v=3" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
 <button class="lk" id="lx">Fechar</button>
 </dialog>
 
@@ -225,8 +226,9 @@ const $=s=>document.querySelector(s),norm=t=>t.normalize("NFD").replace(/[\u0300
 const AV=["Velas aromáticas artesanais feitas sob encomenda","Personalize com o seu rótulo","Cura de 7 a 10 dias em cada vela","Peça o seu orçamento pelo WhatsApp"].map(t=>`<span>✦ ${t}</span>`).join("");
 $("#mq").innerHTML=AV+AV+AV+AV;
 $("#wf").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá! Gostaria de saber mais sobre as velas da K Lume.");
+function eh(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 const FOTOS={}; // fotos: FOTOS["Baunilha"]="data:image/jpeg;base64,..." e FOTOS["aroma:cítrica"]="..."
-const phu=u=>u?`data-has style="--img:url('${u}')"`:"";
+const phu=u=>u?`data-has style="--img:url('${String(u).replace(/'/g,"%27").replace(/"/g,"%22")}')"`:"";
 const ph=k=>FOTOS[k]?`data-has style="--img:url('${FOTOS[k]}')"`:"";
 const CAM='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" style="color:var(--mut);margin-bottom:6px" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 // carrossel
@@ -242,7 +244,7 @@ let fil="";
 $("#ag").innerHTML=AR.map(a=>`<button class="ac" data-f="${a[0]}" aria-pressed="false"><span class="pa ph" ${ph("aroma:"+a[0])}><span class="mid">${CAM}<small style="color:var(--mut);font-size:12px;letter-spacing:.12em">FOTO EM BREVE</small></span></span><b>${a[1]}</b><span class="sb">${a[2]}</span></button>`).join("");
 function draw(){
  const q=norm($("#s").value.trim()),l=VELAS.filter(v=>(!fil||v.f===fil)&&norm(v.n).includes(q));
- $("#pr").innerHTML=l.map(v=>`<div class="pc"><button class="pv ph" data-n="${v.n}" data-i="${v.id??""}" aria-label="Escolher ${v.n}" ${phu(v.foto)}><span class="mid">${CAM}<small style="font-size:12px;letter-spacing:.12em">FOTO EM BREVE</small></span></button><p>Vela ${v.n}</p><button class="bt" data-n="${v.n}" data-i="${v.id??""}">ADICIONAR AO CARRINHO</button></div>`).join("")||`<p style="color:var(--mut)">Nenhuma fragrância encontrada.</p>`;
+ $("#pr").innerHTML=l.map(v=>`<div class="pc"><button class="pv ph" data-n="${v.n}" data-i="${v.id??""}" aria-label="Escolher ${v.n}" ${phu(v.foto)}><span class="mid">${CAM}<small style="font-size:12px;letter-spacing:.12em">FOTO EM BREVE</small></span></button><p>Vela ${v.n}</p>${v.d?`<small class="dsc">${eh(v.d)}</small>`:""}<button class="bt" data-n="${v.n}" data-i="${v.id??""}">ADICIONAR AO CARRINHO</button></div>`).join("")||`<p style="color:var(--mut)">Nenhuma fragrância encontrada.</p>`;
  const nm=(AR.find(a=>a[0]===fil)||[])[1];
  $("#fl").innerHTML=nm?`Mostrando: ${nm} · <button id="clr">ver todas</button>`:"";
  document.querySelectorAll(".ac").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===fil));
@@ -260,13 +262,15 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem("klume-cart")||"[]")}catch(
 const saveC=()=>{try{localStorage.setItem("klume-cart",JSON.stringify(cart))}catch(e){}};
 const PRECO={40:15,60:25,100:35};
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+const pp=(n,t)=>{const v=VELAS.find(x=>x.n===n),o=v&&v.p&&v.p[t];return o!=null&&o!==""&&!isNaN(Number(o))?Number(o):PRECO[t]};
+const opts=n=>[100,60,40].map(t=>`<option value="${t}">${t} g · ${brl(pp(n,t))}</option>`).join("");
 const sized=c=>PRECO[c.t]!==undefined;
 const total=()=>cart.reduce((a,c)=>a+c.q,0);
-const sub=()=>cart.reduce((a,c)=>a+(sized(c)?PRECO[c.t]*c.q:0),0);
+const sub=()=>cart.reduce((a,c)=>a+(sized(c)?pp(c.n,c.t)*c.q:0),0);
 const pend=()=>cart.some(c=>!sized(c));
 function drawCart(){
  const n=total();$("#cn").textContent=n;$("#cn").style.display=n?"grid":"none";
- $("#ci").innerHTML=cart.length?cart.map((c,k)=>`<div class="ci"><div><b style="font-weight:500">${c.n}</b><br>${sized(c)?`<small style="color:var(--mut)">${c.t} g · ${brl(PRECO[c.t])} cada</small>`:`<select class="fi" data-k="${k}" data-d="t" aria-label="Escolher tamanho de ${c.n}"><option value="">Escolha o tamanho</option><option value="100">100 g · R$ 35,00</option><option value="60">60 g · R$ 25,00</option><option value="40">40 g · R$ 15,00</option></select>`}</div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${c.q}</span><button data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div><button class="rm" data-k="${k}" data-d="x" aria-label="Remover ${c.n}">×</button></div>`).join(""):`<p class="em">Seu carrinho está vazio.</p>`;
+ $("#ci").innerHTML=cart.length?cart.map((c,k)=>`<div class="ci"><div><b style="font-weight:500">${c.n}</b><br>${sized(c)?`<small style="color:var(--mut)">${c.t} g · ${brl(pp(c.n,c.t))} cada</small>`:`<select class="fi" data-k="${k}" data-d="t" aria-label="Escolher tamanho de ${c.n}"><option value="">Escolha o tamanho</option>${opts(c.n)}</select>`}</div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${c.q}</span><button data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div><button class="rm" data-k="${k}" data-d="x" aria-label="Remover ${c.n}">×</button></div>`).join(""):`<p class="em">Seu carrinho está vazio.</p>`;
  $("#tt").textContent=n+(n===1?" vela":" velas")+(pend()?" · escolha o tamanho de todos os itens":" · subtotal "+brl(sub()));
  $("#gc").disabled=!n||pend();$("#res").style.display="none";
 }
@@ -280,7 +284,7 @@ const bd=(d,e)=>{const r=d.getBoundingClientRect();if(e.clientX<r.left||e.client
 $("#crt").onclick=()=>$("#cart").showModal();$("#cx").onclick=()=>$("#cart").close();
 // escolher quantidade
 let atual="",atualId="";
-$("#pr").onclick=e=>{const c=e.target.closest("[data-n]");if(!c)return;atual=c.dataset.n;atualId=c.dataset.i||"";$("#dN").textContent=atual;$("#q").value=1;$("#tam").value="100";$("#dlg").showModal()};
+$("#pr").onclick=e=>{const c=e.target.closest("[data-n]");if(!c)return;atual=c.dataset.n;atualId=c.dataset.i||"";$("#dN").textContent=atual;$("#q").value=1;$("#tam").innerHTML=opts(atual);$("#tam").value="100";{const v=VELAS.find(x=>x.n===atual);$("#dD").textContent=(v&&v.d)||"";$("#dD").hidden=!(v&&v.d)}$("#dlg").showModal()};
 const qv=()=>Math.max(1,parseInt($("#q").value)||1);
 $("#mn").onclick=()=>{$("#q").value=Math.max(1,qv()-1)};
 $("#pl").onclick=()=>{$("#q").value=qv()+1};
@@ -290,7 +294,7 @@ $("#gc").onclick=async()=>{
  if(!cart.length)return;
  $("#cm").textContent="";
  if(pend()){$("#cm").textContent="Escolha o tamanho de todas as velas antes de gerar o código.";drawCart();return}
- const itens=cart.map(c=>`- Vela ${c.n} ${c.t} g: ${c.q} un. x ${brl(PRECO[c.t])} = ${brl(PRECO[c.t]*c.q)}`).join("\n"),tot=total(),subt=sub();
+ const itens=cart.map(c=>`- Vela ${c.n} ${c.t} g: ${c.q} un. x ${brl(pp(c.n,c.t))} = ${brl(pp(c.n,c.t)*c.q)}`).join("\n"),tot=total(),subt=sub();
  let code;
  if(!sb){$("#cm").textContent="Entre na sua conta para pedir. O site ainda não está conectado ao banco de dados.";return}
  {
@@ -333,12 +337,12 @@ async function carregarPedidos(){
   return `<div class="oc${cx?" cx":""}"><div class="t"><b>${escH(p.codigo)}</b><span>${new Date(p.created_at).toLocaleDateString("pt-BR")}</span></div>${its?`<p class="it">${its}</p>`:""}${cx?"":`<div class="pg" aria-hidden="true">${STEPS.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>`}<div class="os">${ST[p.status]||escH(p.status)}${cx?"":` · etapa ${i+1} de 6`}</div><p class="ds">${STD[p.status]||""}</p>${ent}</div>`}).join(""):'<p class="nt">Você ainda não fez nenhum pedido.</p>';
 }
 async function abrirConta(){
- $("#vAuth").hidden=true;$("#vConta").hidden=false;$("#cE").textContent=user.email;$("#adm").hidden=!ehAdmin(user);$("#ped").innerHTML="";if(!$("#login").open)$("#login").showModal();
- await carregarPedidos();
+ $("#vAuth").hidden=true;$("#vConta").hidden=false;$("#cE").textContent=user.email;const ad=ehAdmin(user);$("#adm").hidden=!ad;$("#ph2").hidden=ad;$("#ped").hidden=ad;$("#ped").innerHTML="";if(!$("#login").open)$("#login").showModal();
+ if(!ad)await carregarPedidos();
 }
 $("#atu").onclick=carregarPedidos;
 $("#acp").onclick=()=>{$("#cart").close();if(user)abrirConta()};
-$("#lgn").onclick=()=>user?(ehAdmin(user)?location.href="admin.html?v=3":abrirConta()):abrirAuth();
+$("#lgn").onclick=()=>user?abrirConta():abrirAuth();
 $("#tg").onclick=()=>{setModo(modo==="criar"?"entrar":"criar");msg("")};
 $("#lx").onclick=()=>$("#login").close();
 $("#lgo").onclick=async()=>{
@@ -372,7 +376,10 @@ $("#sair").onclick=async()=>{await sb.auth.signOut();$("#login").close()};
 function novaSenha(){const p=prompt("Digite a nova senha (mínimo 6 caracteres):");if(p&&p.length>=6)sb.auth.updateUser({password:p}).then(r=>alert(r.error?"Não foi possível alterar a senha.":"Senha alterada!"))}
 if(sb){
  sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;cli=null;if(ev==="SIGNED_IN"&&ehAdmin(user)&&$("#login").open&&!$("#vAuth").hidden){location.href="admin.html?v=3";return}$("#lgn").classList.toggle("on",!!user);$("#lgn").setAttribute("aria-label",user?"Minha conta":"Entrar");if(ev==="PASSWORD_RECOVERY")setTimeout(novaSenha,300)});
- sb.from("produtos").select("id,nome,familia,foto_url").order("ordem").then(r=>{if(!r.error&&r.data&&r.data.length){VELAS=r.data.map(p=>({id:p.id,n:p.nome,f:p.familia,foto:p.foto_url}));draw()}});
+ const carregaProd=async()=>{let r=await sb.from("produtos").select("id,nome,familia,foto_url,descricao,preco_40,preco_60,preco_100").order("ordem");
+ if(r.error)r=await sb.from("produtos").select("id,nome,familia,foto_url").order("ordem");
+ if(!r.error&&r.data&&r.data.length){VELAS=r.data.map(p=>({id:p.id,n:p.nome,f:p.familia,foto:p.foto_url,d:p.descricao,p:{40:p.preco_40,60:p.preco_60,100:p.preco_100}}));draw()}};
+ carregaProd();
 }
 </script>
 </body>
