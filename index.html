@@ -371,7 +371,7 @@ $("#fg").onclick=async()=>{
 $("#sair").onclick=async()=>{await sb.auth.signOut();$("#login").close()};
 function novaSenha(){const p=prompt("Digite a nova senha (mínimo 6 caracteres):");if(p&&p.length>=6)sb.auth.updateUser({password:p}).then(r=>alert(r.error?"Não foi possível alterar a senha.":"Senha alterada!"))}
 if(sb){
- sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;cli=null;$("#lgn").classList.toggle("on",!!user);$("#lgn").setAttribute("aria-label",user?"Minha conta":"Entrar");if(ev==="PASSWORD_RECOVERY")setTimeout(novaSenha,300)});
+ sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;cli=null;if(ev==="SIGNED_IN"&&ehAdmin(user)&&$("#login").open&&!$("#vAuth").hidden){location.href="admin.html?v=3";return}$("#lgn").classList.toggle("on",!!user);$("#lgn").setAttribute("aria-label",user?"Minha conta":"Entrar");if(ev==="PASSWORD_RECOVERY")setTimeout(novaSenha,300)});
  sb.from("produtos").select("id,nome,familia,foto_url").order("ordem").then(r=>{if(!r.error&&r.data&&r.data.length){VELAS=r.data.map(p=>({id:p.id,n:p.nome,f:p.familia,foto:p.foto_url}));draw()}});
 }
 </script>
