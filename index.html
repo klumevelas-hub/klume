@@ -134,6 +134,16 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 .oc .ds{margin:4px 0 0;color:var(--mut);font-size:13px}
 .oc .en{margin:8px 0 0;font-size:14px}
 .oc.cx .os{color:var(--mut)}
+.nt.ok{border:1px solid var(--ink);padding:12px 14px;color:var(--ink);font-size:14px;line-height:1.5;text-align:left}
+.nav2{font-size:15px;white-space:nowrap;background:none;border:0;color:var(--ink);cursor:pointer;font-family:inherit;padding:0}
+.nav2:hover{text-decoration:underline;text-underline-offset:6px}
+#frt{border-top:1px solid var(--line);padding:12px 0 4px;text-align:left}
+#frt .fr{display:flex;gap:8px;margin-top:8px}
+#frt .fr .fi{flex:1;min-width:0}
+#frt .b2{height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+#frt label{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer}#frt label input{width:auto;margin:0}
+#frt .nt{margin:8px 0 0;min-height:0}
+dialog#mpd{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 .ph2{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 .dsc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:13px;line-height:1.4;margin:-4px 2px 10px}
 [hidden]{display:none!important}
@@ -144,9 +154,9 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 <div class="bar" aria-label="Avisos"><div id="mq"></div></div>
 <header class="top"><div class="in hd">
 <a class="lg" href="#" role="img" aria-label="K Lume · início"></a>
-<nav><a href="#aromas">Aromas</a><a href="#catalogo">Fragrâncias</a><a href="#destaques">Personalize</a><a href="#como">Como funciona</a></nav>
+<nav><a href="#aromas">Aromas</a><a href="#catalogo">Fragrâncias</a><a href="#destaques">Personalize</a><a href="#como">Como funciona</a><button class="nav2" id="mpn" type="button">Meus pedidos</button></nav>
 <label class="sr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="s" type="search" placeholder="Buscar sua fragrância…" aria-label="Buscar fragrância"></label>
-<div class="ic"><button id="lgn" aria-label="Entrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button id="crt" aria-label="Abrir carrinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bd" id="cn">0</span></button></div>
+<div class="ic"><button id="mp" aria-label="Meus pedidos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 4h10l2 3v13H5V7z"/><path d="M5 7h14M9 11h6M9 15h6"/></svg></button><button id="lgn" aria-label="Entrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button id="crt" aria-label="Abrir carrinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bd" id="cn">0</span></button></div>
 </div></header>
 
 <div class="hero" aria-roledescription="carrossel">
@@ -191,6 +201,8 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 <dialog id="cart" aria-label="Carrinho">
 <div class="ch"><h3>Carrinho</h3><button class="lk" id="cx" aria-label="Fechar carrinho" style="font-size:26px;margin:0">×</button></div>
 <div id="ci"></div>
+<div id="dsj" hidden style="border-top:1px solid var(--line);padding:12px 0 4px;text-align:left"><label for="fdata" style="display:block;font-size:14px;margin:0 0 6px;text-transform:none;letter-spacing:0;color:var(--ink)">Para quando você precisa? <span style="color:var(--mut)">(opcional)</span></label><input class="fi" id="fdata" type="date" aria-label="Data em que você precisa do pedido"><p class="nt" id="fdn" style="margin:6px 0 0;min-height:0">A vela leva de 7 a 10 dias de cura, mais a produção. Pode ser uma data futura, como a de um evento.</p></div>
+<div id="frt" hidden><b style="font-weight:500">Entrega</b><div id="fmodo"></div><div class="fr" id="fcw" hidden><input class="fi" id="fcep" inputmode="numeric" placeholder="CEP (00000-000)" maxlength="9" autocomplete="postal-code" aria-label="CEP de entrega"><button class="b2" id="fcalc" type="button">Calcular</button></div><textarea class="fi" id="fend" rows="3" hidden placeholder="Endereço completo: rua, número, bairro, cidade e CEP" aria-label="Endereço para o motoboy" style="height:auto;padding:10px 12px;margin-top:8px"></textarea><p class="nt" id="fres" role="status"></p></div>
 <div><p style="margin:0 0 12px"><span id="tt"></span> no pedido</p>
 <button class="bt" id="gc">GERAR CÓDIGO DO PEDIDO</button>
 <p class="nt" id="cm" role="status"></p>
@@ -198,6 +210,8 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 <div class="res" id="res" role="status"><p>Código do seu pedido</p><div class="cd" id="cd"></div>
 <a class="bt" id="wa" target="_blank" rel="noopener" style="margin-top:16px">ENVIAR PERSONALIZAÇÃO NO WHATSAPP</a><button class="lk" id="acp" style="display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:4px">Acompanhar meu pedido</button></div></div>
 </dialog>
+
+<dialog id="mpd" aria-label="Meus pedidos"><h3>Meus pedidos</h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">acompanhe o status</p><div class="ph2"><span></span><button class="lk" id="atu2" style="margin:0">Atualizar</button></div><div id="ped2" style="text-align:left;margin:0 0 14px"></div><button class="lk" id="mpx">Fechar</button></dialog>
 
 <dialog id="login" aria-label="Minha conta">
 <div id="vAuth">
@@ -207,7 +221,7 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 <label for="lp">Senha</label><input class="fi" id="lp" type="password" autocomplete="current-password">
 <button class="bt" id="lgo" style="margin-top:22px">ENTRAR</button>
 <p class="nt" id="lm" role="status"></p>
-<button class="lk" id="tg">Ainda não tem conta? Criar conta</button><br><button class="lk" id="fg">Esqueci a senha</button>
+<button class="lk" id="tg">Ainda não tem conta? Criar conta</button><br><button class="lk" id="fg">Esqueci a senha</button><br><button class="lk" id="rs" hidden>Reenviar e-mail de confirmação</button>
 </div>
 <div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div class="ph2" id="ph2"><b style="font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Meus pedidos</b><button class="lk" id="atu" style="margin:0">Atualizar</button></div><div id="ped" style="text-align:left;margin:0 0 14px"></div><a class="bt" id="adm" href="admin.html?v=3" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
 <button class="lk" id="lx">Fechar</button>
@@ -268,12 +282,41 @@ const opts=n=>[100,60,40].map(t=>`<option value="${t}">${t} g · ${brl(pp(n,t))}
 const sized=c=>PRECO[c.t]!==undefined;
 const total=()=>cart.reduce((a,c)=>a+c.q,0);
 const sub=()=>cart.reduce((a,c)=>a+(sized(c)?pp(c.n,c.t)*c.q:0),0);
+let FC=null,FRULES=[],FS=null;
+const norm2=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const cepN=s=>{const x=String(s||"").replace(/\D/g,"");return x.length===8?Number(x):NaN};
+const cepF=s=>{const x=String(s||"").replace(/\D/g,"");return x.slice(0,5)+"-"+x.slice(5)};
+function melhorRegra(dd){const RK={cep:4,cidade:3,uf:2,demais:1};let b=null,br=0;for(const r of FRULES){let m=false;
+ if(r.tipo==="cep"){const a=cepN(r.cep_de),z=cepN(r.cep_ate),c=Number(dd.cep);m=!isNaN(a)&&!isNaN(z)&&c>=a&&c<=z}
+ else if(r.tipo==="cidade"){m=norm2(r.cidade)===norm2(dd.cidade)&&(!r.uf||String(r.uf).toUpperCase()===dd.uf)}
+ else if(r.tipo==="uf"){m=!!r.uf&&String(r.uf).toUpperCase()===dd.uf}
+ else if(r.tipo==="demais"){m=true}
+ const k=RK[r.tipo]||0;if(m&&k>br){b=r;br=k}}return b}
+let FM=null,FSC=null;
+const fs=()=>!FC||!FM?null:(FM==="correios"?FSC:{modo:FM});
+function freteVal(){const s=fs();if(!s)return null;if(s.modo==="retirada")return 0;if(s.modo==="motoboy")return null;if(!s.regra)return null;return s.regra.gratis?0:(Number(s.regra.valor)||0)}
+function drawFrete(n){const box=$("#frt");if(!box)return;box.hidden=!(FC&&n);if(!FC||!n)return;
+ const M=[];if(FC.correios!==false)M.push(["correios","Correios (calcula pelo CEP)"]);if(FC.motoboy)M.push(["motoboy","Motoboy (valor combinado no WhatsApp)"]);if(FC.retirada)M.push(["retirada","Retirada, grátis"+(FC.retirada_info?" ("+FC.retirada_info+")":"")]);
+ const h=M.map(m=>`<label><input type="radio" name="fm" value="${m[0]}"${FM===m[0]?" checked":""}> ${eh(m[1])}</label>`).join("");
+ if($("#fmodo").dataset.h!==h+FM){$("#fmodo").innerHTML=h;$("#fmodo").dataset.h=h+FM}
+ $("#fcw").hidden=FM!=="correios";$("#fend").hidden=FM!=="motoboy";
+ const s=fs(),v=freteVal(),av=FC.aviso?" "+FC.aviso:"";let t="";
+ if(!FM)t="Escolha como quer receber.";
+ else if(FM==="retirada")t="Retirada: sem frete."+av;
+ else if(FM==="motoboy")t="Entrega via motoboy. A Karen calcula o valor e confirma pelo WhatsApp."+av;
+ else if(s&&s.regra)t=`${s.cidade}/${s.uf}: frete estimado ${v===0?"grátis":brl(v)}${s.regra.prazo?" · prazo "+s.regra.prazo:""}.${av}`;
+ else if(s&&s.semRegra)t="Não calculamos esse CEP automaticamente. A Karen confirma o frete no WhatsApp.";
+ else t="Digite o CEP para estimar o frete pelos Correios.";
+ $("#fres").textContent=t;
+ if(v!==null&&!pend()&&total())$("#tt").textContent+=` · frete ${v===0?"grátis":brl(v)} · total estimado ${brl(sub()+v)}`}
 const pend=()=>cart.some(c=>!sized(c));
 function drawCart(){
  const n=total();$("#cn").textContent=n;$("#cn").style.display=n?"grid":"none";
  $("#ci").innerHTML=cart.length?cart.map((c,k)=>`<div class="ci"><div><b style="font-weight:500">${c.n}</b><br>${sized(c)?`<small style="color:var(--mut)">${c.t} g · ${brl(pp(c.n,c.t))} cada</small>`:`<select class="fi" data-k="${k}" data-d="t" aria-label="Escolher tamanho de ${c.n}"><option value="">Escolha o tamanho</option>${opts(c.n)}</select>`}</div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${c.q}</span><button data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div><button class="rm" data-k="${k}" data-d="x" aria-label="Remover ${c.n}">×</button></div>`).join(""):`<p class="em">Seu carrinho está vazio.</p>`;
  $("#tt").textContent=n+(n===1?" vela":" velas")+(pend()?" · escolha o tamanho de todos os itens":" · subtotal "+brl(sub()));
  $("#gc").disabled=!n||pend();$("#res").style.display="none";
+ drawFrete(n);
+ $("#dsj").hidden=!n;
 }
 $("#ci").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,d=b.dataset.d;
  if(d==="x")cart.splice(k,1);else cart[k].q=Math.max(1,cart[k].q+Number(d));saveC();drawCart()};
@@ -295,6 +338,13 @@ $("#gc").onclick=async()=>{
  if(!cart.length)return;
  $("#cm").textContent="";
  if(pend()){$("#cm").textContent="Escolha o tamanho de todas as velas antes de gerar o código.";drawCart();return}
+
+ const dEnt=$("#fdata").value||"";
+ if(dEnt&&new Date(dEnt+"T00:00:00")<new Date(new Date().setHours(0,0,0,0))){$("#cm").textContent="A data escolhida já passou. Escolha uma data futura.";return}
+ const S0=fs(),frv0=freteVal();let endMoto="";
+ if(FC&&!S0){$("#cm").textContent="Escolha como quer receber: Correios, motoboy ou retirada.";return}
+ if(FC&&S0.modo==="motoboy"){endMoto=$("#fend").value.trim();if(endMoto.length<10){$("#cm").textContent="Informe o endereço completo para a entrega por motoboy.";return}}
+ const FRL=!FC?"Frete: a combinar":S0.modo==="retirada"?"Entrega: retirada com a Karen (sem frete)"+(FC.retirada_info?" ("+FC.retirada_info+")":""):S0.modo==="motoboy"?`Entrega via motoboy\nEndereço: ${endMoto}\nFrete: a Karen calcula e confirma`:(S0.regra?`Frete Correios (estimado): ${frv0===0?"grátis":brl(frv0)} para o CEP ${cepF(S0.cep)} (${S0.cidade}/${S0.uf}${S0.regra.prazo?", prazo "+S0.regra.prazo:""}). A Karen confirma.\nTotal estimado: ${brl(sub()+frv0)}`:`Frete Correios: CEP ${cepF(S0.cep)} (${S0.cidade}/${S0.uf}), a Karen confirma o valor`);
  const itens=cart.map(c=>`- Vela ${c.n} ${c.t} g: ${c.q} un. x ${brl(pp(c.n,c.t))} = ${brl(pp(c.n,c.t)*c.q)}`).join("\n"),tot=total(),subt=sub();
  let code;
  if(!sb){$("#cm").textContent="Entre na sua conta para pedir. O site ainda não está conectado ao banco de dados.";return}
@@ -305,47 +355,86 @@ $("#gc").onclick=async()=>{
   $("#gc").disabled=true;
   try{
    if(!cli){const r=await sb.from("clientes").select("id").eq("user_id",user.id).single();if(r.error)throw r.error;cli=r.data}
-   const p=await sb.from("pedidos").insert({cliente_id:cli.id}).select("id,codigo").single();if(p.error)throw p.error;
+   const frv=freteVal(),S=fs(),dd0=dEnt||null,B={cliente_id:cli.id},ins=r=>sb.from("pedidos").insert(r).select("id,codigo").single();let p;
+   const ex=S?{frete:frv,cep_entrega:S.cep||null,entrega:S.modo,endereco_entrega:S.modo==="motoboy"?endMoto:null}:{};
+   p=await ins({...B,...ex,...(dd0?{data_entrega:dd0}:{})});
+   if(p.error&&(S||dd0))p=await ins({...B,...(dd0?{data_entrega:dd0}:{})});
+   if(p.error&&dd0)p=await ins(B);
+   if(p.error)throw p.error;
    const it=await sb.from("pedido_itens").insert(Object.values(lista.reduce((m,c)=>{(m[c.id]=m[c.id]||{pedido_id:p.data.id,produto_id:c.id,quantidade:0}).quantidade+=c.q;return m},{})));if(it.error)throw it.error;
    code=p.data.codigo;
   }catch(e){console.error(e);$("#cm").textContent="Não foi possível registrar o pedido. Tente de novo em instantes.";$("#gc").disabled=false;return}
  }
- const texto=`Olá! Quero solicitar um orçamento.\nCódigo do pedido: ${code}\n${itens}\nTotal: ${tot} velas\nSubtotal: ${brl(subt)}\nPrimeira compra: 5% (a confirmar pela Karen)\nFrete: a combinar\nGostaria de enviar a personalização.`;
- cart=[];saveC();drawCart();
+ const texto=`Olá! Quero solicitar um orçamento.\nCódigo do pedido: ${code}\n${itens}\nTotal: ${tot} velas\nSubtotal: ${brl(subt)}\nPrimeira compra: 5% (a confirmar pela Karen)\n${dEnt?"Data desejada de entrega: "+dEnt.split("-").reverse().join("/")+"\n":""}${FRL}\nGostaria de enviar a personalização.`;
+ cart=[];saveC();$("#fdata").value="";drawCart();
  $("#cd").textContent=code;$("#wa").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto);$("#res").style.display="block";
 };
+const isoD=dt=>dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+{const t0=new Date();$("#fdata").min=isoD(t0)}
+$("#fdata").onchange=()=>{const v=$("#fdata").value,n=$("#fdn");if(!v){n.textContent="A vela leva de 7 a 10 dias de cura, mais a produção. Pode ser uma data futura, como a de um evento.";return}
+ const t0=new Date();t0.setHours(0,0,0,0);const dias=Math.round((new Date(v+"T00:00:00")-t0)/864e5);
+ n.textContent=dias<0?"Essa data já passou. Escolha uma data futura.":dias<17?"Data bem próxima: a Karen confirma no WhatsApp se dá tempo (cura de 7 a 10 dias).":"Anotado. Vamos planejar a produção para entregar nessa data."};
+$("#fcep").oninput=e=>{let x=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=x.length>5?x.slice(0,5)+"-"+x.slice(5):x};
+$("#fmodo").onchange=e=>{const r=e.target.closest("input[name=fm]");if(!r)return;FM=r.value;drawFrete(total());if(FM==="motoboy")$("#fend").focus()};
+$("#fcalc").onclick=async()=>{
+ if(!FC)return;const c=cepN($("#fcep").value);
+ if(isNaN(c)){$("#fres").textContent="Digite um CEP com 8 números.";return}
+ $("#fcalc").disabled=true;$("#fres").textContent="Calculando…";
+ try{
+  const r=await fetch("https://viacep.com.br/ws/"+String(c).padStart(8,"0")+"/json/"),j=await r.json();
+  if(!r.ok||j.erro){FSC=null;drawFrete(total());$("#fres").textContent="CEP não encontrado. Confira os números.";return}
+  const dd={cep:c,uf:String(j.uf||"").toUpperCase(),cidade:j.localidade||""},rg=melhorRegra(dd);
+  FSC={modo:"correios",cep:String(c).padStart(8,"0"),uf:dd.uf,cidade:dd.cidade,regra:rg,semRegra:!rg};
+  try{localStorage.setItem("klume-cep",FSC.cep)}catch(e){}
+  drawFrete(total());
+ }catch(e){FSC=null;drawFrete(total());$("#fres").textContent="Não consegui consultar o CEP agora. A Karen confirma o frete no WhatsApp."}
+ finally{$("#fcalc").disabled=false}
+};
+try{const sc=localStorage.getItem("klume-cep");if(sc)$("#fcep").value=cepF(sc)}catch(e){}
 drawCart();
 
 // ---- login e banco (Supabase) ----
 const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY&&window.supabase)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY):null;
 let user=null,cli=null,modo="entrar";
 const ST={orcamento:"Orçamento",confirmado:"Confirmado",producao:"Em produção",cura:"Em cura",pronto:"Pronto",entregue:"Entregue",cancelado:"Cancelado"};
-const traduz=m=>/Invalid login/i.test(m)?"E-mail ou senha incorretos.":/already registered/i.test(m)?"Este e-mail já tem cadastro.":/not confirmed/i.test(m)?"Confirme o seu e-mail antes de entrar.":"Não foi possível concluir. "+m;
-const msg=t=>{$("#lm").textContent=t};
+const traduz=m=>/Invalid login/i.test(m)?"E-mail ou senha incorretos. Se acabou de criar a conta, confirme o e-mail primeiro (veja também o spam).":/already registered/i.test(m)?"Este e-mail já tem cadastro.":/not confirmed/i.test(m)?"Seu e-mail ainda não foi confirmado. Abra o e-mail que enviamos (veja também o spam) e clique no link de confirmação.":"Não foi possível concluir. "+m;
+const msg=(t,ok)=>{const e=$("#lm");e.textContent=t;e.className=ok?"nt ok":"nt";$("#rs").hidden=!(ok||/não foi confirmado|ainda não foi confirmado|confirme o e-mail primeiro/i.test(t))};
 function setModo(m){modo=m;const c=m==="criar";$("#aT").textContent=c?"Criar conta":"Entrar";$("#fN").hidden=!c;$("#lgo").textContent=c?"CRIAR CONTA":"ENTRAR";$("#tg").textContent=c?"Já tem conta? Entrar":"Ainda não tem conta? Criar conta";$("#lp").autocomplete=c?"new-password":"current-password"}
 function abrirAuth(){setModo("entrar");msg(sb?"":"O site ainda não está conectado ao banco de dados.");$("#vAuth").hidden=false;$("#vConta").hidden=true;if(!$("#login").open)$("#login").showModal();$("#le").focus()}
 const STEPS=["orcamento","confirmado","producao","cura","pronto","entregue"];
 const STD={orcamento:"Recebemos o seu pedido. A Karen vai confirmar os detalhes com você no WhatsApp.",confirmado:"Pedido confirmado.",producao:"Suas velas estão sendo feitas.",cura:"As velas estão em cura, descansando para liberar o melhor aroma.",pronto:"Pronto! Combine a entrega com a Karen no WhatsApp.",entregue:"Pedido entregue. Obrigada!",cancelado:"Pedido cancelado."};
 const escH=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function carregarPedidos(){
- $("#ped").innerHTML='<p class="nt">Carregando…</p>';
- const r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}).limit(20);
- if(r.error){$("#ped").innerHTML='<p class="nt">Não foi possível carregar os seus pedidos agora.</p>';return}
- $("#ped").innerHTML=(r.data&&r.data.length)?r.data.map(p=>{
+async function carregarPedidos(el){
+ el=(el&&el.nodeType===1)?el:$("#ped");
+ el.innerHTML='<p class="nt">Carregando…</p>';
+ let r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,frete,entrega,pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}).limit(20);
+ if(r.error)r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}).limit(20);
+ if(r.error){el.innerHTML='<p class="nt">Não foi possível carregar os seus pedidos agora.</p>';return}
+ el.innerHTML=(r.data&&r.data.length)?r.data.map(p=>{
   const i=STEPS.indexOf(p.status),cx=p.status==="cancelado",
    its=(p.pedido_itens||[]).map(x=>`${x.quantidade}× ${escH(x.produtos?x.produtos.nome:"vela")}`).join(", "),
    ent=p.data_entrega&&!cx&&p.status!=="entregue"?`<p class="en">Entrega prevista: <b>${new Date(p.data_entrega+"T00:00:00").toLocaleDateString("pt-BR")}</b></p>`:"";
-  return `<div class="oc${cx?" cx":""}"><div class="t"><b>${escH(p.codigo)}</b><span>${new Date(p.created_at).toLocaleDateString("pt-BR")}</span></div>${its?`<p class="it">${its}</p>`:""}${cx?"":`<div class="pg" aria-hidden="true">${STEPS.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>`}<div class="os">${ST[p.status]||escH(p.status)}${cx?"":` · etapa ${i+1} de 6`}</div><p class="ds">${STD[p.status]||""}</p>${ent}</div>`}).join(""):'<p class="nt">Você ainda não fez nenhum pedido.</p>';
+  return `<div class="oc${cx?" cx":""}"><div class="t"><b>${escH(p.codigo)}</b><span>${new Date(p.created_at).toLocaleDateString("pt-BR")}</span></div>${its?`<p class="it">${its}</p>`:""}${cx?"":`<div class="pg" aria-hidden="true">${STEPS.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>`}<div class="os">${ST[p.status]||escH(p.status)}${cx?"":` · etapa ${i+1} de 6`}</div><p class="ds">${STD[p.status]||""}</p>${ent}${p.entrega==="retirada"?`<p class="en">Retirada com a Karen</p>`:p.entrega==="motoboy"?`<p class="en">Entrega via motoboy (a Karen confirma o valor)</p>`:(p.frete!=null?`<p class="en">Frete estimado: <b>${Number(p.frete)===0?"grátis":brl(Number(p.frete))}</b> (a Karen confirma)</p>`:"")}</div>`}).join(""):'<p class="nt">Você ainda não fez nenhum pedido.</p>';
 }
 async function abrirConta(){
  $("#vAuth").hidden=true;$("#vConta").hidden=false;$("#cE").textContent=user.email;const ad=ehAdmin(user);$("#adm").hidden=!ad;$("#ph2").hidden=ad;$("#ped").hidden=ad;$("#ped").innerHTML="";if(!$("#login").open)$("#login").showModal();
  if(!ad)await carregarPedidos();
 }
-$("#atu").onclick=carregarPedidos;
-$("#acp").onclick=()=>{$("#cart").close();if(user)abrirConta()};
+$("#atu").onclick=()=>carregarPedidos($("#ped"));
+async function abrirMeus(){
+ if(!sb){alert("O site ainda não está conectado ao banco de dados.");return}
+ if(!user){abrirAuth();msg("Entre ou crie a sua conta para ver os seus pedidos.");return}
+ if(ehAdmin(user)){abrirConta();return}
+ if(!$("#mpd").open)$("#mpd").showModal();
+ await carregarPedidos($("#ped2"));
+}
+$("#mp").onclick=abrirMeus;$("#mpn").onclick=abrirMeus;$("#atu2").onclick=()=>carregarPedidos($("#ped2"));$("#mpx").onclick=()=>$("#mpd").close();
+$("#mpd").addEventListener("click",e=>bd($("#mpd"),e));
+$("#acp").onclick=()=>{$("#cart").close();if(user)abrirMeus()};
 $("#lgn").onclick=()=>user?abrirConta():abrirAuth();
 $("#tg").onclick=()=>{setModo(modo==="criar"?"entrar":"criar");msg("")};
 $("#lx").onclick=()=>$("#login").close();
+$("#rs").onclick=async()=>{const email=$("#le").value.trim();if(!sb||!email){msg("Digite o seu e-mail acima.");return}$("#rs").disabled=true;const r=await sb.auth.resend({type:"signup",email});$("#rs").disabled=false;if(r.error){msg("Não foi possível reenviar agora. Tente de novo em alguns minutos.")}else{msg("Reenviamos o e-mail de confirmação para "+email+". Confira também a caixa de spam.",true)}};
 $("#lgo").onclick=async()=>{
  if(!sb){msg("O site ainda não está conectado ao banco de dados.");return}
  const email=$("#le").value.trim(),senha=$("#lp").value;
@@ -358,7 +447,8 @@ $("#lgo").onclick=async()=>{
    if(senha.length<6){msg("A senha precisa ter pelo menos 6 caracteres.");return}
    const r=await sb.auth.signUp({email,password:senha,options:{data:{nome,sobrenome,telefone}}});
    if(r.error){msg(traduz(r.error.message));return}
-   if(!r.data.session){msg("Conta criada! Confirme o seu e-mail para entrar.");return}
+   if(r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){msg("Este e-mail já tem cadastro. Tente entrar ou use \"Esqueci a senha\".");return}
+   if(!r.data.session){setModo("entrar");msg("Conta criada! Enviamos um e-mail de confirmação para "+email+". Abra o e-mail e clique no link para ativar a conta, depois volte aqui e entre. Confira também a caixa de spam.",true);$("#lm").scrollIntoView({block:"nearest"});return}
   }else{
    const r=await sb.auth.signInWithPassword({email,password:senha});
    if(r.error){msg(traduz(r.error.message));return}
@@ -381,6 +471,7 @@ if(sb){
  if(r.error)r=await sb.from("produtos").select("id,nome,familia,foto_url").order("ordem");
  if(!r.error&&r.data&&r.data.length){VELAS=r.data.map(p=>({id:p.id,n:p.nome,f:p.familia,foto:p.foto_url,d:p.descricao,p:{40:p.preco_40,60:p.preco_60,100:p.preco_100}}));draw()}};
  carregaProd();
+ (async()=>{const c=await sb.from("frete_config").select("*").eq("id",1).maybeSingle();if(c.error||!c.data||!c.data.ativo)return;const r=await sb.from("frete_regras").select("*").eq("ativo",true).order("ordem");if(r.error)return;FC=c.data;FRULES=r.data||[];drawCart()})();
 }
 </script>
 </body>
