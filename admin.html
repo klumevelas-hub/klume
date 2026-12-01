@@ -2,65 +2,99 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>K Lume · Painel administrativo</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f1f6;--card:#fff;--ink:#2a2233;--mut:#6f667a;--line:#ddd7e6;--pl:#5b3a73;--plt:#ece3f4;--fl:#e8a33d;--ok:#3f6e55;--bad:#b3392f;--badt:#f9e3e0;--okt:#e0efe6;
+:root{color-scheme:dark;--bg:#000;--card:#000;--ink:#fff;--mut:#b5b5b5;--line:#333;--soft:#161616;--pl:#fff;--plt:#161616;--fl:#c9a96e;--gold:#c9a96e;--ok:#7fc29c;--bad:#f08a80;--badt:#40211f;--okt:#1f3a2c;--inv:1;--logo:url(logo.png);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1520;--card:#241d2c;--ink:#ece6f2;--mut:#a79db3;--line:#3a3046;--pl:#c9a6e6;--plt:#33263f;--fl:#f0b559;--ok:#7fc29c;--bad:#f08a80;--badt:#40211f;--okt:#1f3a2c}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1520;--card:#241d2c;--ink:#ece6f2;--mut:#a79db3;--line:#3a3046;--pl:#c9a6e6;--plt:#33263f;--fl:#f0b559;--ok:#7fc29c;--bad:#f08a80;--badt:#40211f;--okt:#1f3a2c}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif}
-h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 8px;max-width:980px;margin:auto}
-h1{font-size:24px}
-header small{color:var(--mut)}
-nav{display:flex;gap:6px;padding:8px 20px;max-width:980px;margin:auto;overflow-x:auto}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:99px;font:inherit;cursor:pointer;white-space:nowrap}
-nav button[aria-selected=true]{background:var(--pl);border-color:var(--pl);color:var(--bg);font-weight:600}
-main{max-width:980px;margin:auto;padding:8px 20px 40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0}
+.lg{width:64px;aspect-ratio:700/535;background:var(--logo) center/contain no-repeat;filter:invert(var(--inv));display:block;margin-bottom:6px}
+body{padding-left:248px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:24px 28px 16px;max-width:1120px;margin:auto;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,40px);font-weight:300;line-height:1.1}
+header small{color:var(--mut);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+header>div:first-child small{display:block;margin-top:4px}
+header>small{margin-left:auto}
+header .lg{display:none}
+#mn{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:0;cursor:pointer;padding:0;flex:none;align-items:center;justify-content:center;font-size:20px;line-height:1}
+#mn:hover{border-color:var(--ink)}
+nav{position:fixed;top:0;left:0;bottom:0;width:248px;z-index:40;display:flex;flex-direction:column;gap:0;padding:calc(22px + env(safe-area-inset-top,0px)) 0 20px;background:var(--bg);border-right:1px solid var(--line);overflow-y:auto}
+nav::before{content:"";width:92px;aspect-ratio:700/535;background:var(--logo) center/contain no-repeat;filter:invert(var(--inv));margin:0 28px 22px}
+nav button{border:0;border-left:2px solid transparent;border-top:1px solid var(--line);background:none;color:var(--mut);padding:16px 26px;border-radius:0;font:400 13px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;text-align:left;white-space:normal}
+nav button:last-child{border-bottom:1px solid var(--line)}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);border-left-color:var(--gold);background:var(--soft)}
+main{max-width:1120px;margin:auto;padding:28px 28px 56px}
 section{display:none}section.on{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-h2{font-size:19px;margin-bottom:12px}
-label{display:block;font-size:13px;color:var(--mut);margin-bottom:10px}
-input,select{width:100%;margin-top:3px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--pl);outline-offset:1px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sum div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
-.sum .big{font-family:"Young Serif",Georgia,serif;font-size:26px;color:var(--pl);border:0;padding-top:14px}
-.btn{background:var(--pl);color:var(--bg);border:0;padding:10px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
-.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit}
+#nv{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:24px}
+h2{font-size:26px;font-style:italic;margin-bottom:12px}
+label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+input,select{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);font:300 16px Jost,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sum label{border:0}
+.sum .big{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;color:var(--ink);border:0;border-top:1px solid var(--gold);margin-top:6px;padding-top:14px}
+.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:13px 26px;border-radius:0;font:400 12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.btn:hover{opacity:.88}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:0;padding:7px 14px;cursor:pointer;font:400 11px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.ghost:hover{border-color:var(--ink)}
 .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-th{text-align:left;font-weight:500;color:var(--mut);font-size:13px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
-.ok{background:var(--okt);color:var(--ok)}.bad{background:var(--badt);color:var(--bad)}.warn{background:var(--plt);color:var(--pl)}
+th{text-align:left;font-weight:400;color:var(--mut);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tag{display:inline-block;padding:2px 10px;border-radius:0;border:1px solid currentColor;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.ok{background:none;color:var(--ok)}.bad{background:none;color:var(--bad)}.warn{background:none;color:var(--gold)}
 .empty{color:var(--mut);padding:16px 0}
-.hint{color:var(--mut);font-size:13px;margin:0 0 12px}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:20px;width:min(440px,92vw)}
-dialog::backdrop{background:rgba(20,10,30,.55)}
-textarea{width:100%;margin-top:3px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
-a{color:var(--pl)}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+dialog{border:1px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);padding:24px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);font:300 16px Jost,system-ui,sans-serif;resize:vertical}
+a{color:var(--ink);text-underline-offset:4px}
 .act{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin:0}
 #gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50;padding:20px}
-.gt{width:min(380px,100%)}
+.gt{width:min(400px,100%);text-align:center}
+.gt label{text-align:left}
 .gt h1{margin-bottom:2px}
+@media(max-width:820px){
+body{padding-left:0}
+header{padding:14px 16px 12px;flex-wrap:nowrap;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+header .lg{display:none}
+#mn{display:flex}
+nav{transform:translateX(-100%);transition:transform .25s ease;width:min(280px,82vw);box-shadow:none}
+body.mo nav{transform:none}
+body.mo #nv{display:block;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:35}
+main{padding:20px 16px 40px}
+.card{padding:18px}
+.grid{grid-template-columns:1fr}
+.row{grid-template-columns:1fr}
+.btn{width:100%}
+.act .btn,.act .ghost{width:auto}
+.act .ghost{padding:12px 16px}
+.ghost{padding:10px 14px}
+header small#hoje{display:none}
+}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
 </head>
 <body>
-<div id="gate"><div class="card gt"><h1>K Lume</h1><p class="hint">Painel administrativo</p>
+<div id="gate"><div class="card gt"><div class="lg" style="margin:0 auto 8px;width:92px"></div><h1>K Lume</h1><p class="hint">Painel administrativo</p>
 <label>E-mail<input id="ge" type="email" autocomplete="email"></label>
 <label>Senha<input id="gp" type="password" autocomplete="current-password"></label>
 <button class="btn" id="gb" style="width:100%">Entrar</button><p class="err" id="gm" role="alert" style="margin-top:10px"></p></div></div>
-<header><div><h1>Ateliê de velas</h1><small>Painel administrativo</small></div><small id="hoje"></small> <button class="ghost" id="out">Sair</button></header>
-<nav role="tablist">
+<header><button id="mn" type="button" aria-label="Abrir menu" aria-expanded="false">&#9776;</button><div><h1>Ateliê de velas</h1><small>Painel administrativo</small></div><small id="hoje"></small> <button class="ghost" id="out">Sair</button></header>
+<div id="nv"></div>
+<nav role="tablist" id="sidenav">
 <button role="tab" data-t="calc" aria-selected="true">Calculadora</button>
 <button role="tab" data-t="est" aria-selected="false">Estoque</button>
 <button role="tab" data-t="age" aria-selected="false">Agenda de produção</button>
@@ -305,6 +339,13 @@ $("#gb").onclick=async()=>{
 $("#gp").onkeydown=e=>{if(e.key==="Enter")$("#gb").click()};
 $("#out").onclick=async()=>{if(sb)await sb.auth.signOut();location.reload()};
 if(sb)sb.auth.getSession().then(({data})=>{if(data.session)entrar(data.session.user)});
+</script>
+<script>
+(()=>{const b=document.body,m=document.getElementById("mn"),v=document.getElementById("nv");
+const set=o=>{b.classList.toggle("mo",o);m.setAttribute("aria-expanded",o);m.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")};
+m.addEventListener("click",()=>set(!b.classList.contains("mo")));v.addEventListener("click",()=>set(false));
+document.querySelectorAll("#sidenav button").forEach(x=>x.addEventListener("click",()=>set(false)));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)})})();
 </script>
 </body>
 </html>
