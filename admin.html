@@ -288,7 +288,7 @@ $("#addO").onclick=async()=>{
 const gm=t=>{$("#gm").textContent=t};
 async function entrar(user){
  const r=await sb.from("profiles").select("role").eq("id",user.id).single();
- if(r.error||!r.data||r.data.role!=="admin"){gm("Esta conta não tem acesso de administrador.");await sb.auth.signOut();return}
+ if(r.error||!r.data||r.data.role!=="admin"||String(user.email||"").trim().toLowerCase()!=="karenalmeidaalves@gmail.com"){gm("Esta conta não tem acesso de administrador.");await sb.auth.signOut();return}
  try{await load("ins","cli","prod","ped","cfg")}catch(e){gm("Não foi possível carregar os dados: "+e.message);return}
  aplicarCfg();drawStock();drawCli();drawProd();drawOrders();$("#gate").style.display="none";
 }
