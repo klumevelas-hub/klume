@@ -208,7 +208,7 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 <p class="nt" id="lm" role="status"></p>
 <button class="lk" id="tg">Ainda não tem conta? Criar conta</button><br><button class="lk" id="fg">Esqueci a senha</button>
 </div>
-<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div class="ph2"><b style="font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Meus pedidos</b><button class="lk" id="atu" style="margin:0">Atualizar</button></div><div id="ped" style="text-align:left;margin:0 0 14px"></div><a class="bt" id="adm" href="admin.html" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
+<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div class="ph2"><b style="font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Meus pedidos</b><button class="lk" id="atu" style="margin:0">Atualizar</button></div><div id="ped" style="text-align:left;margin:0 0 14px"></div><a class="bt" id="adm" href="admin.html?v=3" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
 <button class="lk" id="lx">Fechar</button>
 </dialog>
 
@@ -338,7 +338,7 @@ async function abrirConta(){
 }
 $("#atu").onclick=carregarPedidos;
 $("#acp").onclick=()=>{$("#cart").close();if(user)abrirConta()};
-$("#lgn").onclick=()=>user?abrirConta():abrirAuth();
+$("#lgn").onclick=()=>user?(ehAdmin(user)?location.href="admin.html?v=3":abrirConta()):abrirAuth();
 $("#tg").onclick=()=>{setModo(modo==="criar"?"entrar":"criar");msg("")};
 $("#lx").onclick=()=>$("#login").close();
 $("#lgo").onclick=async()=>{
@@ -357,7 +357,7 @@ $("#lgo").onclick=async()=>{
   }else{
    const r=await sb.auth.signInWithPassword({email,password:senha});
    if(r.error){msg(traduz(r.error.message));return}
-   if(ehAdmin(r.data.user)){location.href="admin.html";return}
+   if(ehAdmin(r.data.user)){location.href="admin.html?v=3";return}
   }
   $("#login").close();
  }finally{$("#lgo").disabled=false}
