@@ -241,8 +241,9 @@ const play=()=>{clearInterval(t);if(!matchMedia("(prefers-reduced-motion:reduce)
 $(".hero").onmouseenter=()=>clearInterval(t);$(".hero").onmouseleave=play;go(0);play();
 // aromas + catálogo
 let fil="";
-$("#ag").innerHTML=AR.map(a=>`<button class="ac" data-f="${a[0]}" aria-pressed="false"><span class="pa ph" ${ph("aroma:"+a[0])}><span class="mid">${CAM}<small style="color:var(--mut);font-size:12px;letter-spacing:.12em">FOTO EM BREVE</small></span></span><b>${a[1]}</b><span class="sb">${a[2]}</span></button>`).join("");
+function drawAg(){$("#ag").innerHTML=AR.map(a=>{const p=VELAS.find(v=>v.f===a[0]&&v.foto);return `<button class="ac" data-f="${a[0]}" aria-pressed="false"><span class="pa ph" ${p?phu(p.foto):ph("aroma:"+a[0])}><span class="mid">${CAM}<small style="color:var(--mut);font-size:12px;letter-spacing:.12em">FOTO EM BREVE</small></span></span><b>${a[1]}</b><span class="sb">${a[2]}</span></button>`}).join("")}
 function draw(){
+ drawAg();
  const q=norm($("#s").value.trim()),l=VELAS.filter(v=>(!fil||v.f===fil)&&norm(v.n).includes(q));
  $("#pr").innerHTML=l.map(v=>`<div class="pc"><button class="pv ph" data-n="${v.n}" data-i="${v.id??""}" aria-label="Escolher ${v.n}" ${phu(v.foto)}><span class="mid">${CAM}<small style="font-size:12px;letter-spacing:.12em">FOTO EM BREVE</small></span></button><p>Vela ${v.n}</p>${v.d?`<small class="dsc">${eh(v.d)}</small>`:""}<button class="bt" data-n="${v.n}" data-i="${v.id??""}">ADICIONAR AO CARRINHO</button></div>`).join("")||`<p style="color:var(--mut)">Nenhuma fragrância encontrada.</p>`;
  const nm=(AR.find(a=>a[0]===fil)||[])[1];
