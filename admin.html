@@ -83,6 +83,37 @@ main{padding:20px 16px 40px}
 .ghost{padding:10px 14px}
 header small#hoje{display:none}
 }
+.cal{margin-bottom:16px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ch h2{margin:0;text-transform:capitalize;min-width:170px}
+.cn{display:flex;gap:8px;align-items:center}
+.cn button{background:none;border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:0;cursor:pointer;font:400 18px Jost,sans-serif;line-height:1}
+.cn button.t{width:auto;padding:0 14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.cn button:hover{border-color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cg>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cw{padding:8px 6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);text-align:center}
+.cd{all:unset;box-sizing:border-box;min-height:104px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;overflow:hidden;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink)}
+.cd:hover{background:var(--soft)}
+.cd:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.cd.o{color:var(--mut);opacity:.45}
+.cd.h .dn{border:1px solid var(--gold);color:var(--gold)}
+.cd.s{background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink)}
+.dn{font-size:13px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ev{font-size:11px;line-height:1.25;padding:2px 5px;border-left:2px solid var(--gold);background:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.e{border-left-color:var(--ink);background:none;border:1px solid var(--line);border-left:2px solid var(--ink)}
+.ev.a{border-left-color:var(--bad);color:var(--bad)}
+.dots2{display:none;gap:3px;flex-wrap:wrap}
+.dots2 i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+.dots2 i.e{background:var(--ink)}.dots2 i.a{background:var(--bad)}
+.lg2{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 0;color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.lg2 span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--gold);vertical-align:-1px}
+.lg2 span.e:before{background:none;border:1px solid var(--ink)}
+.dd{margin-top:16px;border-top:1px solid var(--gold);padding-top:14px}
+.dd h3{font:italic 400 24px "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.dd p{margin:4px 0;font-size:15px}
+.dd .k{color:var(--mut);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-right:8px}
+@media(max-width:820px){.cd{min-height:58px;align-items:center}.cd .ev{display:none}.cd .dots2{display:flex;justify-content:center}.cw{padding:6px 0;font-size:10px;letter-spacing:.08em}.ch h2{min-width:0;font-size:22px}}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
@@ -155,6 +186,7 @@ header small#hoje{display:none}
 </section>
 
 <section id="age">
+<div class="card cal"><div class="ch"><h2 id="cTit"></h2><div class="cn"><button type="button" id="cPrev" aria-label="Mês anterior">&#8249;</button><button type="button" class="t" id="cHoje">Hoje</button><button type="button" id="cNext" aria-label="Próximo mês">&#8250;</button></div></div><div class="cg" id="cGrid" role="grid"></div><div class="lg2"><span>Iniciar produção</span><span class="e">Entrega</span></div><div class="dd" id="cDia" aria-live="polite"></div></div>
 <div class="card"><h2>Pedidos e produção</h2>
 <p class="hint">Os pedidos dos clientes chegam aqui. Defina a data de entrega e o painel calcula quando iniciar a produção (entrega − cura − folga).</p>
 <div class="wrap"><table><thead><tr><th>Iniciar em</th><th>Pedido</th><th>Itens</th><th>Entrega</th><th>Cura</th><th>Folga</th><th>Status</th><th></th></tr></thead><tbody id="ob"></tbody></table></div></div>
@@ -346,6 +378,39 @@ const set=o=>{b.classList.toggle("mo",o);m.setAttribute("aria-expanded",o);m.set
 m.addEventListener("click",()=>set(!b.classList.contains("mo")));v.addEventListener("click",()=>set(false));
 document.querySelectorAll("#sidenav button").forEach(x=>x.addEventListener("click",()=>set(false)));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)})})();
+</script>
+<script>
+(()=>{const MS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],WD=["dom","seg","ter","qua","qui","sex","sáb"];
+const pad=n=>String(n).padStart(2,"0"),key=(y,m,d)=>y+"-"+pad(m+1)+"-"+pad(d);
+const t0=new Date(),hojeK=key(t0.getFullYear(),t0.getMonth(),t0.getDate());
+let vy=t0.getFullYear(),vm=t0.getMonth(),sel=hojeK;
+const G=document.getElementById("cGrid");
+const nm=o=>o.clientes?o.clientes.nome+" "+o.clientes.sobrenome:"";
+const its=o=>(o.pedido_itens||[]).map(i=>i.quantidade+"× "+(i.produtos?i.produtos.nome:"?")).join(", ");
+function evs(){const m={};const add=(k,e)=>{if(k)(m[k]=m[k]||[]).push(e)};
+ (typeof D!=="undefined"?D.ped:[]).forEach(o=>{if(o.status==="cancelado")return;
+  const atr=o.inicio_producao&&o.inicio_producao<hojeK&&["orcamento","confirmado"].includes(o.status);
+  add(o.inicio_producao,{t:"i",o,atr});add(o.data_entrega,{t:"e",o})});return m}
+function draw(){const m=evs(),first=new Date(vy,vm,1).getDay(),dim=new Date(vy,vm+1,0).getDate(),dprev=new Date(vy,vm,0).getDate();
+ document.getElementById("cTit").textContent=MS[vm]+" "+vy;
+ let h=WD.map(d=>`<div class="cw" role="columnheader">${d}</div>`).join("");
+ for(let c=0;c<42;c++){let y=vy,mo=vm,d=c-first+1,out=false;
+  if(d<1){mo=vm-1;d=dprev+d;out=true;if(mo<0){mo=11;y--}}else if(d>dim){mo=vm+1;d=d-dim;out=true;if(mo>11){mo=0;y++}}
+  const k=key(y,mo,d),E=m[k]||[];
+  const chips=E.map(e=>`<div class="ev ${e.t==="e"?"e":""} ${e.atr?"a":""}">${e.t==="e"?"Entrega":"Iniciar"} · ${esc(e.o.codigo)}</div>`).join("");
+  const dots=E.length?`<div class="dots2">${E.map(e=>`<i class="${e.t==="e"?"e":""} ${e.atr?"a":""}"></i>`).join("")}</div>`:"";
+  h+=`<button type="button" class="cd${out?" o":""}${k===hojeK?" h":""}${k===sel?" s":""}" data-k="${k}" aria-label="${d}/${mo+1}/${y}${E.length?", "+E.length+" evento(s)":""}"><span class="dn">${d}</span>${chips}${dots}</button>`;
+  if(c===34&&dim+first<=35){break}}
+ G.innerHTML=h;dia()}
+function dia(){const m=evs(),E=m[sel]||[],p=sel.split("-");
+ const t=`${p[2]}/${p[1]}/${p[0]}`;
+ document.getElementById("cDia").innerHTML=`<h3>${t}</h3>`+(E.length?E.map(e=>`<p><span class="k">${e.t==="e"?"Entrega":"Iniciar produção"}</span><b>${esc(e.o.codigo)}</b> · ${esc(nm(e.o))}${its(e.o)?" · "+esc(its(e.o)):""}${e.atr?' <span class="tag bad">Atrasado</span>':""}</p>`).join(""):'<p class="hint">Nada marcado neste dia.</p>')}
+G.addEventListener("click",e=>{const b=e.target.closest(".cd");if(!b)return;sel=b.dataset.k;const p=sel.split("-");if(+p[1]-1!==vm){vm=+p[1]-1;vy=+p[0]}draw()});
+const go=n=>{vm+=n;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}draw()};
+document.getElementById("cPrev").onclick=()=>go(-1);document.getElementById("cNext").onclick=()=>go(1);
+document.getElementById("cHoje").onclick=()=>{vy=t0.getFullYear();vm=t0.getMonth();sel=hojeK;draw()};
+const orig=window.drawOrders;window.drawOrders=function(){orig.apply(this,arguments);draw()};draw();
+})();
 </script>
 </body>
 </html>
