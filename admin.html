@@ -413,7 +413,7 @@ $("#gb").onclick=async()=>{
  await entrar(r.data.user);
 };
 $("#gp").onkeydown=e=>{if(e.key==="Enter")$("#gb").click()};
-$("#out").onclick=async()=>{if(sb)await sb.auth.signOut();location.reload()};
+$("#out").onclick=async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}location.replace("index.html")};
 if(sb)sb.auth.getSession().then(({data})=>{if(data.session)entrar(data.session.user)});
 </script>
 <script>
