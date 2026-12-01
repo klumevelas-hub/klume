@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -129,6 +129,12 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 .pk h3{font:italic 400 24px "Cormorant Garamond",Georgia,serif;margin:0}
 .pk p{margin:0;color:var(--mut);font-size:13px}
 .pk.off{opacity:.55}
+.fz{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
+[hidden]{display:none!important}.fz.off{opacity:.55}.fz b{font-weight:500}.fz p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.fz .ac2{display:flex;gap:8px}
+#fzdlg{width:min(560px,94vw);max-height:92dvh;overflow:auto}
+#fzdlg .ck,#frt .ck{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+#fzdlg .ck input,#frt .ck input{width:auto;margin:0}
 .pk .ac2{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .pk .ac2 .ghost{flex:1}
 #pdlg{width:min(560px,94vw);max-height:92dvh;overflow:auto}
@@ -154,6 +160,7 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 <button role="tab" data-t="age" aria-selected="false">Agenda de produção</button>
 <button role="tab" data-t="cli" aria-selected="false">Clientes</button>
 <button role="tab" data-t="prd" aria-selected="false">Produtos</button>
+<button role="tab" data-t="frt" aria-selected="false">Frete</button>
 <div class="so" id="out2" role="button" tabindex="0">Sair</div>
 </nav>
 <main>
@@ -232,7 +239,35 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 <div class="pg2" id="pList"></div>
 <p class="err" id="pMsg0" role="alert"></p>
 <button class="btn" id="pNew">+ Novo produto</button></div></section>
+<section id="frt"><div class="card"><h2>Frete</h2>
+<p class="hint">Defina como a loja calcula o frete. O cliente digita o CEP no carrinho e vê um valor estimado; você confirma pelo WhatsApp. Enquanto "Ativar" estiver desligado, a loja mostra "frete a combinar".</p>
+<label class="ck"><input id="frAtv" type="checkbox"> Ativar cálculo de frete na loja</label>
+<label>CEP de origem (de onde sai a vela)<input id="frOri" inputmode="numeric" placeholder="09400-000" maxlength="9"></label>
+<p class="hint" style="margin-bottom:6px">Formas de entrega que o cliente pode escolher:</p>
+<label class="ck"><input id="frCor" type="checkbox" checked> Correios (valor calculado pelo CEP, usando as regras abaixo)</label>
+<label class="ck"><input id="frMot" type="checkbox"> Motoboy (o cliente informa o endereço; você calcula o valor e confirma no WhatsApp)</label>
+<label class="ck"><input id="frRet" type="checkbox"> Retirada (grátis)</label>
+<label style="margin-top:8px">Texto da retirada<input id="frRetT" placeholder="Ex.: Ribeirão Pires, combinar pelo WhatsApp"></label>
+<label>Aviso ao cliente (opcional)<input id="frAv" placeholder="Ex.: Prazo de produção de 7 a 10 dias, mais o prazo de entrega."></label>
+<p class="err" id="frMsg" role="alert"></p>
+<div class="act" style="justify-content:flex-start"><button class="btn" id="frSave" type="button">Salvar configurações</button></div>
+<h2 style="margin-top:26px">Regras de frete</h2>
+<p class="hint">Regras dos Correios. A loja usa a regra mais específica que combina com o CEP: faixa de CEP, depois cidade, depois estado, depois "demais regiões". Marque "frete grátis" nas regiões em que você não cobra. Os valores iniciais são só exemplos: ajuste antes de ativar.</p>
+<div id="frList"></div>
+<p class="err" id="frMsg2" role="alert"></p>
+<button class="btn" id="frNew" type="button">+ Nova regra</button></div></section>
 </main>
+<dialog id="fzdlg">
+<h2 id="fzTit">Nova regra</h2>
+<div class="row" style="margin-top:12px"><label>Nome (só para você)<input id="fzNome" placeholder="Ex.: Grande SP"></label><label>Vale para<select id="fzTipo"><option value="uf">Um estado</option><option value="cidade">Uma cidade</option><option value="cep">Faixa de CEP</option><option value="demais">Demais regiões</option></select></label></div>
+<div class="row" id="fzR1"><label id="fzLUf">Estado (sigla)<input id="fzUf" maxlength="2" placeholder="SP"></label><label id="fzLCid">Cidade<input id="fzCid" placeholder="Ribeirão Pires"></label></div>
+<div class="row" id="fzR2"><label>CEP inicial<input id="fzDe" inputmode="numeric" maxlength="9" placeholder="09400-000"></label><label>CEP final<input id="fzAte" inputmode="numeric" maxlength="9" placeholder="09449-999"></label></div>
+<div class="row"><label>Valor do frete (R$)<input id="fzVal" type="number" min="0" step="0.01" placeholder="15,00"></label><label>Prazo de entrega (texto)<input id="fzPrazo" placeholder="2 a 4 dias úteis"></label></div>
+<div class="row"><label>Ordem<input id="fzOrd" type="number" min="0" step="1"></label><label class="ck" style="margin-top:22px"><input id="fzAtv" type="checkbox" checked> Regra ativa</label></div>
+<label class="ck"><input id="fzGra" type="checkbox"> Frete grátis nesta região</label>
+<p class="err" id="fzErr" role="alert"></p>
+<div class="act"><button class="ghost" id="fzCan" type="button" style="padding:9px 16px">Cancelar</button><button class="btn" id="fzSave" type="button">Salvar regra</button></div>
+</dialog>
 <dialog id="pdlg">
 <h2 id="pTit">Novo produto</h2>
 <label style="margin-top:12px">Foto
@@ -413,7 +448,7 @@ $("#gb").onclick=async()=>{
  await entrar(r.data.user);
 };
 $("#gp").onkeydown=e=>{if(e.key==="Enter")$("#gb").click()};
-$("#out").onclick=async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}location.replace("index.html")};
+$("#out").onclick=()=>{if(window.__saindo)return;window.__saindo=1;const go=()=>location.replace(new URL("index.html?s="+Date.now(),location.href).href);try{if(sb)sb.auth.signOut({scope:"local"}).catch(()=>{})}catch(e){}try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)}catch(e){}setTimeout(go,250);setTimeout(()=>{location.href="index.html"},1500)};
 if(sb)sb.auth.getSession().then(({data})=>{if(data.session)entrar(data.session.user)});
 </script>
 <script>
@@ -510,6 +545,53 @@ $("#pSave").addEventListener("click",async()=>{const err=$("#pErr");err.textCont
   $("#pdlg").close();await pLoad();try{await load("prod");drawProd()}catch(x){}
  }catch(x){err.textContent=x.message||String(x)}finally{$("#pSave").disabled=false}});
 document.querySelector('nav [data-t="prd"]').addEventListener("click",pLoad);
+})();
+
+(()=>{const $=s=>document.querySelector(s),eh=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const brl=v=>"R$ "+Number(v).toFixed(2).replace(".",",");
+const TN={uf:"Estado",cidade:"Cidade",cep:"Faixa de CEP",demais:"Demais regiões"};
+let RL=[],ed=null,okc=false;
+const miss=m=>/relation|does not exist|schema cache|column/i.test(m)?"O banco ainda não tem as tabelas de frete. Rode o SQL de frete no Supabase (SQL Editor). ("+m+")":m;
+const dg=s=>String(s||"").replace(/\D/g,"");
+const cf=s=>{const x=dg(s);return x.length===8?x.slice(0,5)+"-"+x.slice(5):x};
+function mask(e){let x=dg(e.target.value).slice(0,8);e.target.value=x.length>5?x.slice(0,5)+"-"+x.slice(5):x}
+["#frOri","#fzDe","#fzAte"].forEach(s=>$(s).addEventListener("input",mask));
+async function fLoad(){if(typeof sb==="undefined"||!sb)return;$("#frMsg").textContent="";$("#frMsg2").textContent="";
+ const c=await sb.from("frete_config").select("*").eq("id",1).maybeSingle();
+ if(c.error){$("#frMsg").textContent=miss(c.error.message);return}
+ const k=c.data||{};$("#frAtv").checked=!!k.ativo;$("#frOri").value=cf(k.cep_origem);$("#frCor").checked=k.correios!==false;$("#frMot").checked=!!k.motoboy;$("#frRet").checked=!!k.retirada;$("#frRetT").value=k.retirada_info||"";$("#frAv").value=k.aviso||"";
+ const r=await sb.from("frete_regras").select("*").order("ordem");if(r.error){$("#frMsg2").textContent=miss(r.error.message);return}RL=r.data||[];fDraw()}
+function desc(r){return r.tipo==="uf"?"Estado "+eh(r.uf):r.tipo==="cidade"?"Cidade "+eh(r.cidade)+(r.uf?"/"+eh(r.uf):""):r.tipo==="cep"?"CEP "+eh(cf(r.cep_de))+" a "+eh(cf(r.cep_ate)):"Demais regiões"}
+function fDraw(){$("#frList").innerHTML=RL.length?RL.map(r=>`<div class="fz${r.ativo===false?" off":""}"><div><b>${eh(r.nome||TN[r.tipo])}</b><p>${desc(r)} · ${r.gratis?"frete grátis":brl(r.valor||0)}${r.prazo?" · "+eh(r.prazo):""} · <span class="tag ${r.ativo===false?"bad":"ok"}">${r.ativo===false?"Inativa":"Ativa"}</span></p></div><div class="ac2"><button class="ghost" data-fe="${r.id}">Editar</button><button class="ghost" data-fd="${r.id}">Excluir</button></div></div>`).join(""):'<p class="empty">Nenhuma regra ainda.</p>'}
+function tipoUi(){const t=$("#fzTipo").value;$("#fzR1").hidden=!(t==="uf"||t==="cidade");$("#fzLCid").hidden=t!=="cidade";$("#fzLUf").hidden=!(t==="uf"||t==="cidade");$("#fzR2").hidden=t!=="cep"}
+$("#fzTipo").addEventListener("change",tipoUi);
+function abre(r){ed=r||null;$("#fzTit").textContent=r?"Editar regra":"Nova regra";$("#fzNome").value=r&&r.nome||"";$("#fzTipo").value=r?r.tipo:"uf";$("#fzUf").value=r&&r.uf||"";$("#fzCid").value=r&&r.cidade||"";$("#fzDe").value=r?cf(r.cep_de):"";$("#fzAte").value=r?cf(r.cep_ate):"";$("#fzVal").value=r&&r.valor!=null?r.valor:"";$("#fzPrazo").value=r&&r.prazo||"";$("#fzOrd").value=r?(r.ordem||0):(RL.reduce((m,x)=>Math.max(m,x.ordem||0),0)+1);$("#fzAtv").checked=r?r.ativo!==false:true;$("#fzGra").checked=!!(r&&r.gratis);$("#fzErr").textContent="";tipoUi();$("#fzdlg").showModal();$("#fzNome").focus()}
+$("#frNew").addEventListener("click",()=>abre(null));
+$("#fzCan").addEventListener("click",()=>$("#fzdlg").close());
+$("#frList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.fe)abre(RL.find(x=>String(x.id)===b.dataset.fe));
+ else if(b.dataset.fd){const r=RL.find(x=>String(x.id)===b.dataset.fd);if(!r||!confirm("Excluir a regra "+(r.nome||TN[r.tipo])+"?"))return;const x=await sb.from("frete_regras").delete().eq("id",r.id);if(x.error){alert("Não foi possível excluir: "+x.error.message);return}await fLoad()}});
+$("#frSave").addEventListener("click",async()=>{const m=$("#frMsg");m.textContent="";
+ const ori=dg($("#frOri").value);if(ori&&ori.length!==8){m.textContent="O CEP de origem precisa ter 8 números.";return}
+ if($("#frAtv").checked&&!$("#frCor").checked&&!$("#frMot").checked&&!$("#frRet").checked){m.textContent="Marque pelo menos uma forma de entrega.";return}
+ $("#frSave").disabled=true;
+ const r=await sb.from("frete_config").upsert({id:1,ativo:$("#frAtv").checked,cep_origem:ori||null,correios:$("#frCor").checked,motoboy:$("#frMot").checked,retirada:$("#frRet").checked,retirada_info:$("#frRetT").value.trim()||null,aviso:$("#frAv").value.trim()||null});
+ $("#frSave").disabled=false;
+ if(r.error){m.textContent=miss(r.error.message);return}
+ m.style.color="var(--ok,#3f9b6a)";m.textContent="Configurações salvas.";setTimeout(()=>{m.textContent="";m.style.color=""},2500)});
+$("#fzSave").addEventListener("click",async()=>{const er=$("#fzErr");er.textContent="";const t=$("#fzTipo").value,uf=$("#fzUf").value.trim().toUpperCase(),cid=$("#fzCid").value.trim(),de=dg($("#fzDe").value),ate=dg($("#fzAte").value),v=$("#fzVal").value.trim();
+ if(!$("#fzGra").checked&&(v===""||isNaN(Number(v))||Number(v)<0)){er.textContent="Informe o valor do frete ou marque frete grátis.";return}
+ if((t==="uf"||t==="cidade")&&t==="uf"&&uf.length!==2){er.textContent="Informe a sigla do estado (ex.: SP).";return}
+ if(t==="cidade"&&!cid){er.textContent="Informe a cidade.";return}
+ if(t==="cidade"&&uf&&uf.length!==2){er.textContent="A sigla do estado tem 2 letras (ex.: SP).";return}
+ if(t==="cep"&&(de.length!==8||ate.length!==8||Number(de)>Number(ate))){er.textContent="Informe CEP inicial e final com 8 números (o final não pode ser menor).";return}
+ const rec={nome:$("#fzNome").value.trim()||null,tipo:t,uf:(t==="uf"||t==="cidade")?(uf||null):null,cidade:t==="cidade"?cid:null,cep_de:t==="cep"?de:null,cep_ate:t==="cep"?ate:null,valor:v===""?0:Number(v),gratis:$("#fzGra").checked,prazo:$("#fzPrazo").value.trim()||null,ativo:$("#fzAtv").checked,ordem:parseInt($("#fzOrd").value)||0};
+ $("#fzSave").disabled=true;
+ const r=ed?await sb.from("frete_regras").update(rec).eq("id",ed.id):await sb.from("frete_regras").insert(rec);
+ $("#fzSave").disabled=false;
+ if(r.error){er.textContent=miss(r.error.message);return}
+ $("#fzdlg").close();await fLoad()});
+document.querySelector('nav [data-t="frt"]').addEventListener("click",fLoad);
 })();
 </script>
 </body>
