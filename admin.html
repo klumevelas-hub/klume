@@ -116,6 +116,10 @@ header small#hoje{display:none}
 @media(max-width:820px){.cd{min-height:58px;align-items:center}.cd .ev{display:none}.cd .dots2{display:flex;justify-content:center}.cw{padding:6px 0;font-size:10px;letter-spacing:.08em}.ch h2{min-width:0;font-size:22px}}
 #ob td:last-child .ghost{display:block;width:100%;margin:0 0 6px!important}#ob td:last-child .ghost:last-child{margin:0!important}#ob select[data-f=status]{min-width:140px}#ob select[data-f=cura_dias]{min-width:68px}
 #ob th,#ob td{padding:12px 6px}#ob input[type=date]{min-width:0!important;width:136px}#ob input[data-f=folga_dias]{width:56px!important}#ob select[data-f=status]{min-width:128px}
+#gate.ld .gt>*{display:none}
+#gate.ld .gt{border:0;text-align:center}
+#gate.ld .gt::after{content:"Carregando painel…";color:var(--mut);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+#gate.ld .gt::before{content:"";display:block;width:92px;aspect-ratio:700/535;margin:0 auto 14px;background:var(--logo) center/contain no-repeat;filter:invert(var(--inv))}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
@@ -422,6 +426,16 @@ document.getElementById("ob").addEventListener("click",e=>{const b=e.target.clos
 function btns(){document.querySelectorAll("#ob tr[data-id]").forEach(tr=>{const td=tr.lastElementChild;if(td&&!td.querySelector("[data-w]"))td.insertAdjacentHTML("afterbegin",`<button type="button" class="ghost" data-w="${tr.dataset.id}" style="margin-right:6px">Avisar cliente</button>`)})}
 const orig=window.drawOrders;window.drawOrders=function(){orig.apply(this,arguments);btns();draw()};btns();draw();
 })();
+</script>
+<script>
+(()=>{const g=document.getElementById("gate"),m=document.getElementById("gm");if(!g)return;
+const CF=window.KLUME_CONFIG||{};let has=false;
+try{for(const k in localStorage)if(/^sb-.*-auth-token$/.test(k))has=true}catch(e){}
+if(!has||!window.supabase||!CF.SUPABASE_URL){return}
+g.classList.add("ld");const show=()=>g.classList.remove("ld");
+new MutationObserver(()=>{if(m.textContent)show()}).observe(m,{childList:true,characterData:true,subtree:true});
+new MutationObserver(()=>{if(g.style.display==="none")show()}).observe(g,{attributes:true,attributeFilter:["style"]});
+setTimeout(show,10000)})();
 </script>
 </body>
 </html>
