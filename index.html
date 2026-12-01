@@ -194,7 +194,7 @@ dialog#cart[open]{display:flex}
 <p class="nt" id="lm" role="status"></p>
 <button class="lk" id="tg">Ainda não tem conta? Criar conta</button><br><button class="lk" id="fg">Esqueci a senha</button>
 </div>
-<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div id="ped" style="text-align:left;margin:14px 0"></div><button class="bt" id="sair">SAIR</button></div>
+<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div id="ped" style="text-align:left;margin:14px 0"></div><a class="bt" id="adm" href="admin.html" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
 <button class="lk" id="lx">Fechar</button>
 </dialog>
 
@@ -203,6 +203,8 @@ dialog#cart[open]{display:flex}
 <script>
 const CFG=window.KLUME_CONFIG||{};
 const WHATS=CFG.WHATSAPP||"5511900000000";
+const ADMIN_EMAIL="karenalmeidaalves@gmail.com";
+const ehAdmin=u=>!!(u&&u.email&&u.email.trim().toLowerCase()===ADMIN_EMAIL);
 let VELAS=[{n:"Lavanda Francesa",f:"floral"},{n:"Baunilha",f:"doce"},{n:"Capim Limão",f:"cítrica"},{n:"Maracujá",f:"frutal"},{n:"Limão Siciliano",f:"cítrica"}];
 const AR=[["cítrica","Cítricas","Frescor que desperta"],["floral","Florais","Calma em cada acender"],["doce","Doces","Aconchego que abraça"],["frutal","Frutais","Leveza tropical"]];
 const $=s=>document.querySelector(s),norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -304,7 +306,7 @@ const msg=t=>{$("#lm").textContent=t};
 function setModo(m){modo=m;const c=m==="criar";$("#aT").textContent=c?"Criar conta":"Entrar";$("#fN").hidden=!c;$("#lgo").textContent=c?"CRIAR CONTA":"ENTRAR";$("#tg").textContent=c?"Já tem conta? Entrar":"Ainda não tem conta? Criar conta";$("#lp").autocomplete=c?"new-password":"current-password"}
 function abrirAuth(){setModo("entrar");msg(sb?"":"O site ainda não está conectado ao banco de dados.");$("#vAuth").hidden=false;$("#vConta").hidden=true;if(!$("#login").open)$("#login").showModal();$("#le").focus()}
 async function abrirConta(){
- $("#vAuth").hidden=true;$("#vConta").hidden=false;$("#cE").textContent=user.email;$("#ped").innerHTML="";$("#login").showModal();
+ $("#vAuth").hidden=true;$("#vConta").hidden=false;$("#cE").textContent=user.email;$("#adm").hidden=!ehAdmin(user);$("#ped").innerHTML="";$("#login").showModal();
  const r=await sb.from("pedidos").select("codigo,status,created_at").order("created_at",{ascending:false}).limit(10);
  $("#ped").innerHTML=(r.data&&r.data.length)?"<b>Meus pedidos</b>"+r.data.map(p=>`<div class="pd"><span>${p.codigo}</span><span>${ST[p.status]||p.status} · ${new Date(p.created_at).toLocaleDateString("pt-BR")}</span></div>`).join(""):'<p class="nt">Você ainda não fez nenhum pedido.</p>';
 }
@@ -327,6 +329,7 @@ $("#lgo").onclick=async()=>{
   }else{
    const r=await sb.auth.signInWithPassword({email,password:senha});
    if(r.error){msg(traduz(r.error.message));return}
+   if(ehAdmin(r.data.user)){location.href="admin.html";return}
   }
   $("#login").close();
  }finally{$("#lgo").disabled=false}
