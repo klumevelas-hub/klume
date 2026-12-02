@@ -119,6 +119,9 @@ dialog#cart[open]{display:flex}
 .rm{background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
 .em{color:var(--mut);text-align:center;margin-top:40px}
 .bt:disabled{opacity:.4;cursor:not-allowed}
+dialog#cart{overflow-y:auto}#ci{min-height:96px}
+#gst{border-top:1px solid var(--line);padding:12px 0 4px;text-align:left;margin-bottom:8px}
+#gst .fi{margin-top:6px}#gst .lk{margin-top:8px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 .ic button.on::after{content:"";position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#3f9b6a}
 .pd{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
@@ -204,12 +207,15 @@ dialog#mpd{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 <div id="dsj" hidden style="border-top:1px solid var(--line);padding:12px 0 4px;text-align:left"><label for="fdata" style="display:block;font-size:14px;margin:0 0 6px;text-transform:none;letter-spacing:0;color:var(--ink)">Para quando você precisa? <span style="color:var(--mut)">(opcional)</span></label><input class="fi" id="fdata" type="date" aria-label="Data em que você precisa do pedido"><p class="nt" id="fdn" style="margin:6px 0 0;min-height:0">A vela leva de 7 a 10 dias de cura, mais a produção. Pode ser uma data futura, como a de um evento.</p></div>
 <div id="frt" hidden><b style="font-weight:500">Entrega</b><div id="fmodo"></div><div class="fr" id="fcw" hidden><input class="fi" id="fcep" inputmode="numeric" placeholder="CEP (00000-000)" maxlength="9" autocomplete="postal-code" aria-label="CEP de entrega"><button class="b2" id="fcalc" type="button">Calcular</button></div><textarea class="fi" id="fend" rows="3" hidden placeholder="Endereço completo: rua, número, bairro, cidade e CEP" aria-label="Endereço para o motoboy" style="height:auto;padding:10px 12px;margin-top:8px"></textarea><p class="nt" id="fres" role="status"></p></div>
 <div><p style="margin:0 0 12px"><span id="tt"></span> no pedido</p>
+<div id="gst" hidden><b style="font-weight:500">Seus dados</b><input class="fi" id="gnome" autocomplete="name" placeholder="Nome e sobrenome" aria-label="Seu nome"><input class="fi" id="gtel" type="tel" autocomplete="tel" placeholder="WhatsApp com DDD" aria-label="Seu WhatsApp"><p class="nt" style="margin:8px 0 0;min-height:0">Você pode pedir sem criar conta. Com conta tem 5% na primeira compra, pontos de fidelidade e o acompanhamento em Meus pedidos.</p><button class="lk" id="gent" type="button">Entrar ou criar conta</button></div>
 <button class="bt" id="gc">GERAR CÓDIGO DO PEDIDO</button>
 <p class="nt" id="cm" role="status"></p>
-<p class="nt" style="margin:8px 0">Primeira compra: 5% de desconto, confirmado pela K Lume no WhatsApp.</p>
+<p class="nt" id="n5" style="margin:8px 0">Primeira compra: 5% de desconto, confirmado pela K Lume no WhatsApp.</p>
 <div class="res" id="res" role="status"><p>Código do seu pedido</p><div class="cd" id="cd"></div>
-<a class="bt" id="wa" target="_blank" rel="noopener" style="margin-top:16px">ENVIAR PERSONALIZAÇÃO NO WHATSAPP</a><button class="lk" id="acp" style="display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:4px">Acompanhar meu pedido</button></div></div>
+<a class="bt" id="wa" target="_blank" rel="noopener" style="margin-top:16px">ENVIAR PERSONALIZAÇÃO NO WHATSAPP</a><p class="nt" id="gnt" hidden style="margin-top:12px">Guarde este código. Para acompanhar o pedido pelo site, crie uma conta quando quiser.</p><button class="lk" id="acp" style="display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:4px">Acompanhar meu pedido</button></div></div>
 </dialog>
+
+<dialog id="gmod" aria-label="Criar conta"><h3>Ganhe 5% off</h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">antes de finalizar</p><p style="margin:16px 0 0;line-height:1.5">Crie uma conta e ganhe <b style="font-weight:500">5% de desconto na primeira compra</b>, além de acumular pontos para trocar por produtos depois.</p><button class="bt" id="gmc" style="margin-top:22px">CRIAR CONTA</button><button class="bt" id="gms" style="margin-top:10px;background:none;color:var(--ink)">CONTINUAR SEM CADASTRO</button></dialog>
 
 <dialog id="mpd" aria-label="Meus pedidos"><h3>Meus pedidos</h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">acompanhe o status</p><div class="ph2"><span></span><button class="lk" id="atu2" style="margin:0">Atualizar</button></div><div id="ped2" style="text-align:left;margin:0 0 14px"></div><button class="lk" id="mpx">Fechar</button></dialog>
 
@@ -317,6 +323,7 @@ function drawCart(){
  $("#gc").disabled=!n||pend();$("#res").style.display="none";
  drawFrete(n);
  $("#dsj").hidden=!n;
+ const lg=!!window.__lg;$("#gst").hidden=!n||lg;$("#n5").hidden=!lg;
 }
 $("#ci").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,d=b.dataset.d;
  if(d==="x")cart.splice(k,1);else cart[k].q=Math.max(1,cart[k].q+Number(d));saveC();drawCart()};
@@ -349,11 +356,22 @@ $("#gc").onclick=async()=>{
  let code;
  if(!sb){$("#cm").textContent="Entre na sua conta para pedir. O site ainda não está conectado ao banco de dados.";return}
  {
-  if(!user){abrirAuth();msg("Entre ou crie a sua conta para gerar o código do pedido.");return}
+  let gNome="",gTel="";
+  if(!user){gNome=$("#gnome").value.trim().replace(/\s+/g," ");gTel=$("#gtel").value.trim();
+   if(gNome.length<2){$("#cm").textContent="Informe o seu nome.";$("#gnome").focus();return}
+   if(gTel.replace(/\D/g,"").length<10){$("#cm").textContent="Informe o seu WhatsApp com DDD.";$("#gtel").focus();return}
+   try{localStorage.setItem("klume-gn",gNome);localStorage.setItem("klume-gt",gTel)}catch(e){}
+   const sem=window.__semCad;window.__semCad=0;
+   if(!sem){$("#gmod").showModal();return}}
   const lista=cart.map(c=>({...c,id:c.id||(VELAS.find(v=>v.n===c.n)||{}).id}));
   if(lista.some(c=>!c.id)){$("#cm").textContent="O catálogo ainda está carregando. Tente de novo em instantes.";return}
   $("#gc").disabled=true;
   try{
+   if(!user){
+    const its=Object.values(lista.reduce((m,c)=>{(m[c.id]=m[c.id]||{produto_id:c.id,quantidade:0}).quantidade+=c.q;return m},{})),S=fs();
+    const r=await sb.rpc("criar_pedido_convidado",{p_nome:gNome,p_telefone:gTel,p_itens:its,p_data_entrega:dEnt||null,p_entrega:S?S.modo:null,p_frete:S?freteVal():null,p_cep:S&&S.cep?S.cep:null,p_endereco:S&&S.modo==="motoboy"?endMoto:null});
+    if(r.error)throw r.error;code=r.data;
+   }else{
    if(!cli){const r=await sb.from("clientes").select("id").eq("user_id",user.id).single();if(r.error)throw r.error;cli=r.data}
    const frv=freteVal(),S=fs(),dd0=dEnt||null,B={cliente_id:cli.id},ins=r=>sb.from("pedidos").insert(r).select("id,codigo").single();let p;
    const ex=S?{frete:frv,cep_entrega:S.cep||null,entrega:S.modo,endereco_entrega:S.modo==="motoboy"?endMoto:null}:{};
@@ -363,10 +381,11 @@ $("#gc").onclick=async()=>{
    if(p.error)throw p.error;
    const it=await sb.from("pedido_itens").insert(Object.values(lista.reduce((m,c)=>{(m[c.id]=m[c.id]||{pedido_id:p.data.id,produto_id:c.id,quantidade:0}).quantidade+=c.q;return m},{})));if(it.error)throw it.error;
    code=p.data.codigo;
-  }catch(e){console.error(e);$("#cm").textContent="Não foi possível registrar o pedido. Tente de novo em instantes.";$("#gc").disabled=false;return}
+   }
+  }catch(e){console.error(e);$("#cm").textContent=(!user&&/function|criar_pedido_convidado|schema cache/i.test(String(e.message||e)))?"Pedido sem conta indisponível no momento. Entre ou crie uma conta para pedir.":(!user&&/muitos pedidos/i.test(String(e.message||e)))?"Muitos pedidos seguidos com este WhatsApp. Fale com a Karen pelo botão de WhatsApp.":"Não foi possível registrar o pedido. Tente de novo em instantes.";$("#gc").disabled=false;return}
  }
- const texto=`Olá! Quero solicitar um orçamento.\nCódigo do pedido: ${code}\n${itens}\nTotal: ${tot} velas\nSubtotal: ${brl(subt)}\nPrimeira compra: 5% (a confirmar pela Karen)\n${dEnt?"Data desejada de entrega: "+dEnt.split("-").reverse().join("/")+"\n":""}${FRL}\nGostaria de enviar a personalização.`;
- cart=[];saveC();$("#fdata").value="";drawCart();
+ const texto=`Olá! Quero solicitar um orçamento.\nCódigo do pedido: ${code}\n${itens}\nTotal: ${tot} velas\nSubtotal: ${brl(subt)}\n${user?"Primeira compra: 5% (a confirmar pela Karen)":`Pedido sem conta. Cliente: ${$("#gnome").value.trim()}, WhatsApp ${$("#gtel").value.trim()}`}\n${dEnt?"Data desejada de entrega: "+dEnt.split("-").reverse().join("/")+"\n":""}${FRL}\nGostaria de enviar a personalização.`;
+ const eConv=!user;cart=[];saveC();$("#fdata").value="";drawCart();$("#acp").hidden=eConv;$("#gnt").hidden=!eConv;
  $("#cd").textContent=code;$("#wa").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto);$("#res").style.display="block";
 };
 const isoD=dt=>dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
@@ -374,6 +393,11 @@ const isoD=dt=>dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+
 $("#fdata").onchange=()=>{const v=$("#fdata").value,n=$("#fdn");if(!v){n.textContent="A vela leva de 7 a 10 dias de cura, mais a produção. Pode ser uma data futura, como a de um evento.";return}
  const t0=new Date();t0.setHours(0,0,0,0);const dias=Math.round((new Date(v+"T00:00:00")-t0)/864e5);
  n.textContent=dias<0?"Essa data já passou. Escolha uma data futura.":dias<17?"Data bem próxima: a Karen confirma no WhatsApp se dá tempo (cura de 7 a 10 dias).":"Anotado. Vamos planejar a produção para entregar nessa data."};
+try{$("#gnome").value=localStorage.getItem("klume-gn")||"";$("#gtel").value=localStorage.getItem("klume-gt")||""}catch(e){}
+$("#gmod").addEventListener("click",e=>bd($("#gmod"),e));
+$("#gmc").onclick=()=>{$("#gmod").close();$("#cart").close();abrirAuth();setModo("criar");msg("Crie a sua conta para ganhar 5% na primeira compra e acumular pontos.");$("#ln").focus()};
+$("#gms").onclick=()=>{window.__semCad=1;$("#gmod").close();$("#gc").onclick()};
+$("#gent").onclick=()=>{$("#cart").close();abrirAuth();msg("Entre ou crie a sua conta.")};
 $("#fcep").oninput=e=>{let x=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=x.length>5?x.slice(0,5)+"-"+x.slice(5):x};
 $("#fmodo").onchange=e=>{const r=e.target.closest("input[name=fm]");if(!r)return;FM=r.value;drawFrete(total());if(FM==="motoboy")$("#fend").focus()};
 $("#fcalc").onclick=async()=>{
@@ -466,7 +490,7 @@ $("#fg").onclick=async()=>{
 $("#sair").onclick=async()=>{await sb.auth.signOut();$("#login").close()};
 function novaSenha(){const p=prompt("Digite a nova senha (mínimo 6 caracteres):");if(p&&p.length>=6)sb.auth.updateUser({password:p}).then(r=>alert(r.error?"Não foi possível alterar a senha.":"Senha alterada!"))}
 if(sb){
- sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;cli=null;if(ev==="SIGNED_IN"&&ehAdmin(user)&&$("#login").open&&!$("#vAuth").hidden){location.href="admin.html?v=3";return}$("#lgn").classList.toggle("on",!!user);$("#lgn").setAttribute("aria-label",user?"Minha conta":"Entrar");if(ev==="PASSWORD_RECOVERY")setTimeout(novaSenha,300)});
+ sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;cli=null;window.__lg=!!user;drawCart();if(ev==="SIGNED_IN"&&ehAdmin(user)&&$("#login").open&&!$("#vAuth").hidden){location.href="admin.html?v=3";return}$("#lgn").classList.toggle("on",!!user);$("#lgn").setAttribute("aria-label",user?"Minha conta":"Entrar");if(ev==="PASSWORD_RECOVERY")setTimeout(novaSenha,300)});
  const carregaProd=async()=>{let r=await sb.from("produtos").select("id,nome,familia,foto_url,descricao,preco_40,preco_60,preco_100").order("ordem");
  if(r.error)r=await sb.from("produtos").select("id,nome,familia,foto_url").order("ordem");
  if(!r.error&&r.data&&r.data.length){VELAS=r.data.map(p=>({id:p.id,n:p.nome,f:p.familia,foto:p.foto_url,d:p.descricao,p:{40:p.preco_40,60:p.preco_60,100:p.preco_100}}));draw()}};
