@@ -161,6 +161,7 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 <button role="tab" data-t="cli" aria-selected="false">Clientes</button>
 <button role="tab" data-t="prd" aria-selected="false">Produtos</button>
 <button role="tab" data-t="frt" aria-selected="false">Frete</button>
+<button role="tab" data-t="cx" aria-selected="false">Caixa</button>
 <div class="so" id="out2" role="button" tabindex="0">Sair</div>
 </nav>
 <main>
@@ -257,6 +258,60 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 <p class="err" id="frMsg2" role="alert"></p>
 <button class="btn" id="frNew" type="button">+ Nova regra</button></div></section>
 </main>
+<section id="cx">
+<div class="card"><h2>Fluxo de caixa</h2>
+<p class="hint">Pagamentos de pedidos entram pelo botão "Registrar pagamento" na Agenda. Compras de material entram pelo botão "Compra" no Estoque. Aqui você lança o restante manualmente.</p>
+<p class="hint" id="cxAviso" hidden style="color:var(--gold)"></p>
+<div class="cxnav"><button type="button" class="ghost" id="cxPrev" aria-label="Mês anterior">&#8249;</button><h3 id="cxTit" style="margin:0"></h3><button type="button" class="ghost" id="cxNext" aria-label="Próximo mês">&#8250;</button></div>
+<div id="cxRes"></div>
+<div class="row" style="margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+<label>Tipo<select id="cxFT"><option value="">Todas</option><option value="entrada">Entradas</option><option value="saida">Saídas</option></select></label>
+<label>Categoria<select id="cxFC"><option value="">Todas</option></select></label>
+<label>Forma de pagamento<select id="cxFF"><option value="">Todas</option><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="credito">Crédito</option><option value="debito">Débito</option><option value="outro">Outro</option></select></label></div>
+<div class="wrap"><table><thead><tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Forma</th><th>Descrição</th><th>Valor</th><th></th></tr></thead><tbody id="cxb"></tbody></table></div>
+<div style="margin-top:14px"><button class="btn" id="cxNe" type="button">+ Nova entrada</button> <button class="ghost" id="cxNs" type="button" style="padding:9px 16px">+ Nova saída</button></div>
+</div>
+</section>
+
+<dialog id="xdlg">
+<h2 id="xTit">Nova entrada</h2>
+<div class="row" style="margin-top:12px"><label>Tipo<select id="xTipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label><label>Categoria<select id="xCat"></select></label></div>
+<div class="row"><label>Valor (R$)<input id="xVal" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Data<input id="xData" type="date"></label></div>
+<label>Forma de pagamento<select id="xForma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="credito">Crédito</option><option value="debito">Débito</option><option value="outro">Outro</option></select></label>
+<label style="margin-top:10px">Descrição<input id="xDes" placeholder="Ex.: Vela avulsa, motoboy, embalagens"></label>
+<p class="err" id="xErr" role="alert"></p>
+<div class="act"><button class="ghost" id="xCan" type="button" style="padding:9px 16px">Cancelar</button><button class="btn" id="xSave" type="button">Salvar</button></div>
+</dialog>
+
+<dialog id="pgdlg">
+<h2>Registrar pagamento</h2>
+<p class="hint" id="pgInfo" style="margin-top:4px"></p>
+<div id="pgList"></div>
+<div class="row"><label>Valor (R$)<input id="pgVal" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Data<input id="pgData" type="date"></label></div>
+<label>Forma de pagamento<select id="pgForma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="credito">Crédito</option><option value="debito">Débito</option><option value="outro">Outro</option></select></label>
+<p class="err" id="pgErr" role="alert"></p>
+<div class="act"><button class="ghost" id="pgCan" type="button" style="padding:9px 16px">Fechar</button><button class="btn" id="pgSave" type="button">Salvar pagamento</button></div>
+</dialog>
+
+<dialog id="budlg">
+<h2>Registrar compra</h2>
+<p class="hint" id="buInfo" style="margin-top:4px"></p>
+<div class="row" style="margin-top:12px"><label>Quantidade comprada<input id="buQ" type="number" min="0" step="0.01"></label><label>Valor total pago (R$)<input id="buVal" type="number" min="0" step="0.01" placeholder="0,00"></label></div>
+<div class="row"><label>Data<input id="buData" type="date"></label><label>Forma de pagamento<select id="buForma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="credito">Crédito</option><option value="debito">Débito</option><option value="outro">Outro</option></select></label></div>
+<p class="hint">A quantidade entra no estoque e o valor sai no Caixa automaticamente.</p>
+<p class="err" id="buErr" role="alert"></p>
+<div class="act"><button class="ghost" id="buCan" type="button" style="padding:9px 16px">Cancelar</button><button class="btn" id="buSave" type="button">Salvar compra</button></div>
+</dialog>
+<style>
+.cxnav{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.cxnav h3{font-size:22px;font-style:italic;min-width:170px;text-align:center;font-weight:400}
+.cxstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:6px}
+.cxstat{border:1px solid var(--line);padding:12px 14px}
+.cxstat small{display:block;color:var(--mut);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
+.cxstat b{font-size:22px;font-weight:400}
+.cxf{color:var(--mut);font-size:14px;margin:4px 0 0}
+</style>
+
 <dialog id="fzdlg">
 <h2 id="fzTit">Nova regra</h2>
 <div class="row" style="margin-top:12px"><label>Nome (só para você)<input id="fzNome" placeholder="Ex.: Grande SP"></label><label>Vale para<select id="fzTipo"><option value="uf">Um estado</option><option value="cidade">Uma cidade</option><option value="cep">Faixa de CEP</option><option value="demais">Demais regiões</option></select></label></div>
@@ -593,6 +648,122 @@ $("#fzSave").addEventListener("click",async()=>{const er=$("#fzErr");er.textCont
  $("#fzdlg").close();await fLoad()});
 document.querySelector('nav [data-t="frt"]').addEventListener("click",fLoad);
 })();
+</script>
+<script>
+// ---- fluxo de caixa ----
+(()=>{
+const FORMAS={pix:"Pix",dinheiro:"Dinheiro",credito:"Crédito",debito:"Débito",outro:"Outro"};
+const CATS={entrada:{pedido:"Pedido",outro:"Outro"},saida:{insumos:"Insumos/material",frete:"Frete/envio",embalagem:"Embalagem",outro:"Outro"}};
+const MSC=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+if(typeof D!=="undefined"&&!D.cx)D.cx=[];
+L.cx=()=>sb.from("caixa_lancamentos").select("*").order("data",{ascending:false});
+const pad2=n=>String(n).padStart(2,"0");
+const isoH=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+const hojeS=isoH(new Date());
+const cxNow=new Date();let cy=cxNow.getFullYear(),cm=cxNow.getMonth();
+const msgErro=e=>/caixa_lancamentos|schema cache|does not exist/i.test(String(e&&e.message||e))?"A tabela do Caixa ainda não existe. Rode o arquivo supabase-caixa.txt no SQL Editor do Supabase.":"Não foi possível salvar. Tente de novo.";
+async function cxLoad(){try{await load("cx");$("#cxAviso").hidden=true}catch(e){D.cx=[];$("#cxAviso").textContent="Para usar o Caixa, rode antes o arquivo supabase-caixa.txt no SQL Editor do Supabase.";$("#cxAviso").hidden=false}drawCx()}
+function drawCx(){
+ if(!$("#cxTit"))return;
+ $("#cxTit").textContent=MSC[cm]+" "+cy;
+ const mk=cy+"-"+pad2(cm+1),all=(D.cx||[]),mes=all.filter(x=>String(x.data||"").slice(0,7)===mk);
+ const sum=(l,t)=>l.filter(x=>x.tipo===t).reduce((s,x)=>s+Number(x.valor||0),0);
+ const e=sum(mes,"entrada"),s=sum(mes,"saida"),ea=sum(all,"entrada"),sa=sum(all,"saida");
+ const porF=(l,t)=>{const m={};l.filter(x=>x.tipo===t).forEach(x=>{const f=FORMAS[x.forma]?x.forma:"outro";m[f]=(m[f]||0)+Number(x.valor||0)});return Object.keys(m).sort((a,b)=>m[b]-m[a]).map(f=>FORMAS[f]+" "+R(m[f])).join(" · ")};
+ $("#cxRes").innerHTML=`<div class="cxstats"><div class="cxstat"><small>Entradas</small><b style="color:var(--ok)">${R(e)}</b></div><div class="cxstat"><small>Saídas</small><b style="color:var(--bad)">${R(s)}</b></div><div class="cxstat"><small>Saldo do mês</small><b>${R(e-s)}</b></div><div class="cxstat"><small>Saldo acumulado</small><b style="color:var(--gold)">${R(ea-sa)}</b></div></div><p class="cxf">Entradas: ${porF(mes,"entrada")||"—"}</p><p class="cxf">Saídas: ${porF(mes,"saida")||"—"}</p>`;
+ const ft=$("#cxFT").value,fc=$("#cxFC").value,ff=$("#cxFF").value;
+ const cats=[...new Set(mes.map(x=>x.categoria))];
+ $("#cxFC").innerHTML='<option value="">Todas</option>'+cats.map(c=>`<option value="${c}"${c===fc?" selected":""}>${esc((CATS.entrada[c]||CATS.saida[c]||c))}</option>`).join("");
+ const rows=mes.filter(x=>(!ft||x.tipo===ft)&&(!fc||x.categoria===fc)&&(!ff||x.forma===ff));
+ $("#cxb").innerHTML=rows.length?rows.map(x=>`<tr><td>${fmtD(x.data)}</td><td><span class="tag ${x.tipo==="entrada"?"ok":"bad"}">${x.tipo==="entrada"?"Entrada":"Saída"}</span></td><td>${esc((CATS[x.tipo]&&CATS[x.tipo][x.categoria])||x.categoria)}</td><td>${esc(FORMAS[x.forma]||x.forma)}</td><td style="white-space:normal;min-width:160px">${esc(x.descricao||"—")}</td><td>${R(x.valor)}</td><td><button class="ghost" data-ce="${x.id}">Editar</button> <button class="ghost" data-cr="${x.id}">Remover</button></td></tr>`).join(""):'<tr><td colspan="7" class="empty">Nada lançado neste mês.</td></tr>';
+}
+$("#cxPrev").onclick=()=>{cm--;if(cm<0){cm=11;cy--}drawCx()};
+$("#cxNext").onclick=()=>{cm++;if(cm>11){cm=0;cy++}drawCx()};
+["#cxFT","#cxFC","#cxFF"].forEach(s=>$(s).onchange=drawCx);
+document.querySelector('nav [data-t="cx"]').addEventListener("click",cxLoad);
+$("#cxb").onclick=async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.cr){if(!confirm("Remover este lançamento?"))return;const r=await sb.from("caixa_lancamentos").delete().eq("id",+b.dataset.cr);if(r.error)return fail(r.error);try{await load("cx")}catch(x){}drawCx();drawPgTags();return}
+ if(b.dataset.ce){abreX(D.cx.find(x=>x.id===+b.dataset.ce))}};
+function catsFor(t){return Object.entries(CATS[t]).map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}
+function abreX(rec,tipo){
+ const t=rec?rec.tipo:(tipo||"entrada");
+ $("#xTit").textContent=rec?"Editar lançamento":(t==="entrada"?"Nova entrada":"Nova saída");
+ $("#xTipo").value=t;$("#xCat").innerHTML=catsFor(t);
+ $("#xCat").value=rec?rec.categoria:"outro";
+ $("#xVal").value=rec?rec.valor:"";$("#xData").value=rec?rec.data:hojeS;
+ $("#xForma").value=rec?rec.forma:"pix";$("#xDes").value=rec?(rec.descricao||""):"";
+ $("#xErr").textContent="";$("#xdlg").dataset.id=rec?rec.id:"";$("#xdlg").showModal();
+}
+$("#xTipo").onchange=()=>{$("#xCat").innerHTML=catsFor($("#xTipo").value)};
+$("#cxNe").onclick=()=>abreX(null,"entrada");
+$("#cxNs").onclick=()=>abreX(null,"saida");
+$("#xCan").onclick=()=>$("#xdlg").close();
+$("#xSave").onclick=async()=>{
+ const v=Number($("#xVal").value);
+ if(!(v>0)){$("#xErr").textContent="Informe um valor maior que zero.";return}
+ if(!$("#xData").value){$("#xErr").textContent="Informe a data.";return}
+ const rec={tipo:$("#xTipo").value,categoria:$("#xCat").value,forma:$("#xForma").value,valor:v,data:$("#xData").value,descricao:$("#xDes").value.trim()||null};
+ const id=$("#xdlg").dataset.id;
+ const r=id?await sb.from("caixa_lancamentos").update(rec).eq("id",+id):await sb.from("caixa_lancamentos").insert(rec);
+ if(r.error){$("#xErr").textContent=msgErro(r.error);return}
+ $("#xdlg").close();try{await load("cx")}catch(x){}drawCx();drawPgTags();
+};
+// ---- registrar pagamento (pedido) ----
+function abrePg(id){
+ const o=D.ped.find(x=>x.id===id);if(!o)return;
+ $("#pgInfo").textContent=`Pedido ${o.codigo} · ${o.clientes?o.clientes.nome+" "+o.clientes.sobrenome:""}`;
+ const pgs=(D.cx||[]).filter(x=>x.tipo==="entrada"&&x.pedido_id===id);
+ $("#pgList").innerHTML=pgs.length?'<p class="hint">Já registrado: '+pgs.map(x=>`${R(x.valor)} em ${fmtD(x.data)} (${FORMAS[x.forma]||x.forma})`).join(" · ")+'. Se foi só uma parte, registre o restante.</p>':'<p class="hint">Nenhum pagamento registrado para este pedido ainda.</p>';
+ $("#pgVal").value="";$("#pgData").value=hojeS;$("#pgForma").value="pix";$("#pgErr").textContent="";
+ $("#pgdlg").dataset.id=id;$("#pgdlg").showModal();
+}
+$("#pgCan").onclick=()=>$("#pgdlg").close();
+$("#pgSave").onclick=async()=>{
+ const v=Number($("#pgVal").value);
+ if(!(v>0)){$("#pgErr").textContent="Informe um valor maior que zero.";return}
+ if(!$("#pgData").value){$("#pgErr").textContent="Informe a data.";return}
+ const id=+$("#pgdlg").dataset.id,o=D.ped.find(x=>x.id===id);
+ const r=await sb.from("caixa_lancamentos").insert({tipo:"entrada",categoria:"pedido",forma:$("#pgForma").value,valor:v,data:$("#pgData").value,pedido_id:id,descricao:`Pedido ${o?o.codigo:""}`,origem:"pedido"});
+ if(r.error){$("#pgErr").textContent=msgErro(r.error);return}
+ $("#pgdlg").close();try{await load("cx")}catch(x){}drawCx();drawPgTags();
+};
+document.getElementById("ob").addEventListener("click",e=>{const b=e.target.closest("button[data-pg]");if(!b)return;e.stopPropagation();abrePg(+b.dataset.pg)},true);
+function drawPgTags(){document.querySelectorAll("#ob tr[data-id]").forEach(tr=>{const id=+tr.dataset.id,td=tr.lastElementChild;
+ if(td&&!td.querySelector("[data-pg]"))td.insertAdjacentHTML("afterbegin",`<button type="button" class="ghost" data-pg="${id}" style="margin-right:6px">Registrar pagamento</button>`);
+ const tc=tr.children[1];if(!tc)return;const old=tc.querySelector(".pgtag");if(old)old.remove();
+ if((D.cx||[]).some(x=>x.tipo==="entrada"&&x.pedido_id===id))tc.insertAdjacentHTML("beforeend",`<br><span class="tag ok pgtag">Pagamento registrado</span>`)})}
+const odo=window.drawOrders;window.drawOrders=function(){odo.apply(this,arguments);drawPgTags()};
+// ---- registrar compra (estoque) ----
+function abreBu(id){
+ const it=D.ins.find(x=>x.id===id);if(!it)return;
+ $("#buInfo").textContent=`${it.nome} · estoque atual: ${it.quantidade} ${it.unidade}`;
+ $("#buQ").value="";$("#buVal").value="";$("#buData").value=hojeS;$("#buForma").value="pix";$("#buErr").textContent="";
+ $("#budlg").dataset.id=id;$("#budlg").showModal();
+}
+$("#buQ").oninput=()=>{const it=D.ins.find(x=>x.id===+$("#budlg").dataset.id),q=Number($("#buQ").value);if(it&&q>0&&Number(it.preco)>0)$("#buVal").value=(q*Number(it.preco)).toFixed(2)};
+$("#buCan").onclick=()=>$("#budlg").close();
+$("#buSave").onclick=async()=>{
+ const it=D.ins.find(x=>x.id===+$("#budlg").dataset.id);if(!it)return;
+ const q=Number($("#buQ").value),v=Number($("#buVal").value);
+ if(!(q>0)){$("#buErr").textContent="Informe a quantidade comprada.";return}
+ if(!(v>0)){$("#buErr").textContent="Informe o valor total pago.";return}
+ if(!$("#buData").value){$("#buErr").textContent="Informe a data.";return}
+ const u=await sb.from("insumos").update({quantidade:r3(Number(it.quantidade)+q)}).eq("id",it.id);
+ if(u.error){$("#buErr").textContent="Não consegui atualizar o estoque.";return}
+ const r=await sb.from("caixa_lancamentos").insert({tipo:"saida",categoria:"insumos",forma:$("#buForma").value,valor:v,data:$("#buData").value,descricao:`Compra: ${q} ${it.unidade} de ${it.nome}`,origem:"estoque"});
+ if(r.error){$("#buErr").textContent="Estoque atualizado, mas não lancei no Caixa: "+msgErro(r.error);await load("ins");drawStock();return}
+ $("#budlg").close();await load("ins");try{await load("cx")}catch(x){}drawStock();drawCx();
+};
+document.getElementById("eb").addEventListener("click",e=>{const b=e.target.closest("button[data-buy]");if(!b)return;e.stopPropagation();abreBu(+b.dataset.buy)},true);
+function buInject(){document.querySelectorAll("#eb tr").forEach(tr=>{const td=tr.lastElementChild,b=td&&td.querySelector("[data-i]");if(td&&b&&!td.querySelector("[data-buy]"))td.insertAdjacentHTML("afterbegin",`<button type="button" class="ghost" data-buy="${b.dataset.i}" style="margin-right:6px">Compra</button>`)})}
+const ods=window.drawStock;window.drawStock=function(){ods.apply(this,arguments);buInject()};
+// ---- carregar o caixa junto com o painel ----
+async function initCx(){try{await load("cx");$("#cxAviso").hidden=true}catch(e){D.cx=[];$("#cxAviso").textContent="Para usar o Caixa, rode antes o arquivo supabase-caixa.txt no SQL Editor do Supabase.";$("#cxAviso").hidden=false}drawPgTags();buInject()}
+if(window.entrar){const oe=window.entrar;window.entrar=async function(){await oe.apply(this,arguments);if($("#gate").style.display==="none")initCx()}};
+// se a sessao ja estava carregada quando este script rodou, inicia agora
+if($("#gate")&&$("#gate").style.display==="none")initCx();else{drawPgTags();buInject()}
+})();
+
 </script>
 </body>
 </html>
