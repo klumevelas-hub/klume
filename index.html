@@ -299,7 +299,7 @@ function melhorRegra(dd){const RK={cep:4,cidade:3,uf:2,demais:1};let b=null,br=0
  else if(r.tipo==="demais"){m=true}
  const k=RK[r.tipo]||0;if(m&&k>br){b=r;br=k}}return b}
 let FM=null,FSC=null;
-const fs=()=>!FC||!FM?null:(FM==="correios"?FSC:{modo:FM});
+const fs=()=>{if(!FC||!FM)return null;if(FM!=="correios")return{modo:FM};if(FSC)return FSC;const c=cepN($("#fcep").value);return{modo:"correios",cep:isNaN(c)?null:String(c).padStart(8,"0")}};
 function freteVal(){const s=fs();if(!s)return null;if(s.modo==="retirada")return 0;if(s.modo==="motoboy")return null;if(!s.regra)return null;return s.regra.gratis?0:(Number(s.regra.valor)||0)}
 function drawFrete(n){const box=$("#frt");if(!box)return;box.hidden=!(FC&&n);if(!FC||!n)return;
  const M=[];if(FC.correios!==false)M.push(["correios","Correios (calcula pelo CEP)"]);if(FC.motoboy)M.push(["motoboy","Motoboy (valor combinado no WhatsApp)"]);if(FC.retirada)M.push(["retirada","Retirada, grátis"+(FC.retirada_info?" ("+FC.retirada_info+")":"")]);
@@ -312,7 +312,7 @@ function drawFrete(n){const box=$("#frt");if(!box)return;box.hidden=!(FC&&n);if(
  else if(FM==="motoboy")t="Entrega via motoboy. A Karen calcula o valor e confirma pelo WhatsApp."+av;
  else if(s&&s.regra)t=`${s.cidade}/${s.uf}: frete estimado ${v===0?"grátis":brl(v)}${s.regra.prazo?" · prazo "+s.regra.prazo:""}.${av}`;
  else if(s&&s.semRegra)t="Não calculamos esse CEP automaticamente. A Karen confirma o frete no WhatsApp.";
- else t="Digite o CEP para estimar o frete pelos Correios.";
+ else t="Digite o CEP e toque em Calcular para estimar o frete. Se preferir, finalize sem calcular: a Karen confirma o valor no WhatsApp.";
  $("#fres").textContent=t;
  if(v!==null&&!pend()&&total())$("#tt").textContent+=` · frete ${v===0?"grátis":brl(v)} · total estimado ${brl(sub()+v)}`}
 const pend=()=>cart.some(c=>!sized(c));
@@ -351,7 +351,7 @@ $("#gc").onclick=async()=>{
  const S0=fs(),frv0=freteVal();let endMoto="";
  if(FC&&!S0){$("#cm").textContent="Escolha como quer receber: Correios, motoboy ou retirada.";return}
  if(FC&&S0.modo==="motoboy"){endMoto=$("#fend").value.trim();if(endMoto.length<10){$("#cm").textContent="Informe o endereço completo para a entrega por motoboy.";return}}
- const FRL=!FC?"Frete: a combinar":S0.modo==="retirada"?"Entrega: retirada com a Karen (sem frete)"+(FC.retirada_info?" ("+FC.retirada_info+")":""):S0.modo==="motoboy"?`Entrega via motoboy\nEndereço: ${endMoto}\nFrete: a Karen calcula e confirma`:(S0.regra?`Frete Correios (estimado): ${frv0===0?"grátis":brl(frv0)} para o CEP ${cepF(S0.cep)} (${S0.cidade}/${S0.uf}${S0.regra.prazo?", prazo "+S0.regra.prazo:""}). A Karen confirma.\nTotal estimado: ${brl(sub()+frv0)}`:`Frete Correios: CEP ${cepF(S0.cep)} (${S0.cidade}/${S0.uf}), a Karen confirma o valor`);
+ const FRL=!FC?"Frete: a combinar":S0.modo==="retirada"?"Entrega: retirada com a Karen (sem frete)"+(FC.retirada_info?" ("+FC.retirada_info+")":""):S0.modo==="motoboy"?`Entrega via motoboy\nEndereço: ${endMoto}\nFrete: a Karen calcula e confirma`:(S0.regra?`Frete Correios (estimado): ${frv0===0?"grátis":brl(frv0)} para o CEP ${cepF(S0.cep)} (${S0.cidade}/${S0.uf}${S0.regra.prazo?", prazo "+S0.regra.prazo:""}). A Karen confirma.\nTotal estimado: ${brl(sub()+frv0)}`:S0.cep&&S0.cidade?`Frete Correios: CEP ${cepF(S0.cep)} (${S0.cidade}/${S0.uf}), a Karen confirma o valor`:S0.cep?`Frete Correios: CEP ${cepF(S0.cep)}. A Karen calcula e confirma o valor no WhatsApp.`:"Frete Correios: a Karen calcula e confirma o valor no WhatsApp.");
  const itens=cart.map(c=>`- Vela ${c.n} ${c.t} g: ${c.q} un. x ${brl(pp(c.n,c.t))} = ${brl(pp(c.n,c.t)*c.q)}`).join("\n"),tot=total(),subt=sub();
  let code;
  if(!sb){$("#cm").textContent="Entre na sua conta para pedir. O site ainda não está conectado ao banco de dados.";return}
