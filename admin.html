@@ -222,10 +222,16 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 <div class="card cal"><div class="ch"><h2 id="cTit"></h2><div class="cn"><button type="button" id="cPrev" aria-label="Mês anterior">&#8249;</button><button type="button" class="t" id="cHoje">Hoje</button><button type="button" id="cNext" aria-label="Próximo mês">&#8250;</button></div></div><div class="cg" id="cGrid" role="grid"></div><div class="lg2"><span>Iniciar produção</span><span class="e">Entrega</span></div><div class="dd" id="cDia" aria-live="polite"></div></div>
 <div class="card"><h2>Pedidos e produção</h2>
 <p class="hint">Os pedidos dos clientes chegam aqui. Defina a data de entrega e o painel calcula quando iniciar a produção (entrega − cura − folga).</p>
-<div class="wrap"><table><thead><tr><th>Iniciar em</th><th>Pedido</th><th>Itens</th><th>Entrega</th><th>Cura</th><th>Folga</th><th>Status</th><th></th></tr></thead><tbody id="ob"></tbody></table></div></div>
+<div class="wrap"><table><thead><tr><th>Iniciar em</th><th>Pedido</th><th>Itens</th><th>Entrega</th><th>Cura</th><th>Folga</th><th>Frete</th><th>Status</th><th></th></tr></thead><tbody id="ob"></tbody></table></div></div>
 <div class="card" style="margin-top:16px"><h2>Novo pedido manual</h2>
-<div class="row"><label>Cliente<select id="oN"></select></label><label>Fragrância<select id="oP"></select></label></div>
-<div class="row"><label>Quantidade<input id="oQ" type="number" value="10" min="1"></label><label>Data de entrega<input id="oD" type="date"></label></div>
+<div class="row"><label>Cliente<select id="oN"></select></label><label>Data de entrega<input id="oD" type="date"></label></div>
+<div id="oItems"></div>
+<button class="ghost" id="oAddIt" type="button" style="margin:2px 0 10px">+ Adicionar item</button>
+<div class="row"><label>Valor do frete (R$, opcional)<input id="oFrete" type="number" min="0" step="0.01" placeholder="0,00"></label><label class="ck" style="align-self:end;padding-bottom:9px"><input id="oFretePago" type="checkbox"> Frete já pago pelo cliente</label><label>Forma (frete)<select id="oFreteForma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="credito">Crédito</option><option value="debito">Débito</option><option value="outro">Outro</option></select></label></div>
+<div class="row"><label>Valor pago do pedido (R$, opcional)<input id="oPago" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Forma (pedido)<select id="oForma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="credito">Crédito</option><option value="debito">Débito</option><option value="outro">Outro</option></select></label><div style="align-self:end;padding-bottom:9px"><b id="oTotal"></b></div></div>
+<label>Endereço de entrega (opcional)<input id="oEnd" placeholder="Rua, número, bairro, cidade"></label>
+<p class="hint">O total soma os itens (sem o frete). Se informar valores pagos, eles já entram no Caixa vinculados ao pedido.</p>
+<p class="err" id="oMsg" role="alert"></p>
 <button class="btn" id="addO">Criar pedido</button></div>
 </section>
 
@@ -291,6 +297,15 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 <label>Forma de pagamento<select id="pgForma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="credito">Crédito</option><option value="debito">Débito</option><option value="outro">Outro</option></select></label>
 <p class="err" id="pgErr" role="alert"></p>
 <div class="act"><button class="ghost" id="pgCan" type="button" style="padding:9px 16px">Fechar</button><button class="btn" id="pgSave" type="button">Salvar pagamento</button></div>
+</dialog>
+<dialog id="fcdlg">
+<h2>Registrar frete</h2>
+<p class="hint" id="fcInfo" style="margin-top:4px"></p>
+<div id="fcList"></div>
+<div class="row"><label>Valor (R$)<input id="fcVal" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Data<input id="fcData" type="date"></label></div>
+<label>Forma de pagamento<select id="fcForma"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="credito">Crédito</option><option value="debito">Débito</option><option value="outro">Outro</option></select></label>
+<p class="err" id="fcErr" role="alert"></p>
+<div class="act"><button class="ghost" id="fcCan" type="button" style="padding:9px 16px">Fechar</button><button class="btn" id="fcSave" type="button">Salvar frete</button></div>
 </dialog>
 
 <dialog id="budlg">
@@ -361,8 +376,9 @@ const STL={orcamento:"Orçamento",confirmado:"Confirmado",producao:"Em produçã
 const L={
  ins:()=>sb.from("insumos").select("*").order("nome"),
  cli:()=>sb.from("clientes").select("*").order("nome"),
- prod:()=>sb.from("produtos").select("id,nome").order("ordem"),
- ped:()=>sb.from("pedidos").select("id,codigo,status,data_entrega,cura_dias,folga_dias,inicio_producao,clientes(nome,sobrenome,telefone),pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}),
+ prod:()=>sb.from("produtos").select("id,nome,preco_40,preco_60,preco_100").order("ordem"),
+ ped:async()=>{const S1="id,codigo,status,data_entrega,cura_dias,folga_dias,inicio_producao,frete,cep_entrega,endereco_entrega,clientes(nome,sobrenome,telefone),pedido_itens(quantidade,tamanho,produtos(nome))",S2="id,codigo,status,data_entrega,cura_dias,folga_dias,inicio_producao,frete,cep_entrega,endereco_entrega,clientes(nome,sobrenome,telefone),pedido_itens(quantidade,produtos(nome))",S3="id,codigo,status,data_entrega,cura_dias,folga_dias,inicio_producao,clientes(nome,sobrenome,telefone),pedido_itens(quantidade,produtos(nome))";
+  let r=await sb.from("pedidos").select(S1).order("created_at",{ascending:false});if(r.error)r=await sb.from("pedidos").select(S2).order("created_at",{ascending:false});if(r.error)r=await sb.from("pedidos").select(S3).order("created_at",{ascending:false});return r},
  cfg:()=>sb.from("config").select("*").eq("id",1).single()
 };
 async function load(...ks){const rs=await Promise.all(ks.map(k=>L[k]()));ks.forEach((k,i)=>{if(rs[i].error)throw rs[i].error;D[k]=rs[i].data})}
@@ -463,34 +479,58 @@ $("#cSave").onclick=async()=>{
  await load("cli");drawCli();$("#dlg").close();
 };
 // ---- pedidos e agenda ----
-function drawProd(){$("#oP").innerHTML=D.prod.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join("")}
+function drawProd(){document.querySelectorAll("#oItems .oiP").forEach(s=>{const v=s.value;s.innerHTML=D.prod.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join("");if(v&&D.prod.some(p=>String(p.id)===v))s.value=v})}
+const DEFT={40:15,60:25,100:35},hojeISO=()=>new Date().toLocaleDateString("sv");
+function oiPreco(pid,t){const p=D.prod.find(x=>x.id===+pid),v=p?p["preco_"+t]:null;return v!=null&&v!==""?Number(v):DEFT[t]}
+function oTotal(){let t=0;document.querySelectorAll("#oItems .oit").forEach(d=>{t+=(+d.querySelector(".oiQ").value||0)*(+d.querySelector(".oiPr").value||0)});$("#oTotal").textContent="Total: "+R(t)}
+function oiRow(){const d=document.createElement("div");d.className="row oit";
+ d.innerHTML=`<label>Fragrância<select class="oiP"></select></label><label>Tamanho<select class="oiT">${[40,60,100].map(t=>`<option value="${t}">${t} g</option>`).join("")}</select></label><label>Qtd<input class="oiQ" type="number" min="1" value="1"></label><label>Preço un. (R$)<input class="oiPr" type="number" min="0" step="0.01"></label><button class="ghost oiX" type="button" title="Remover item" aria-label="Remover item" style="align-self:end;margin-bottom:2px">&times;</button>`;
+ const sp=d.querySelector(".oiP");sp.innerHTML=D.prod.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join("");
+ const st=d.querySelector(".oiT"),sr=d.querySelector(".oiPr");
+ const fill=()=>{sr.value=oiPreco(sp.value,st.value).toFixed(2);oTotal()};
+ sp.onchange=fill;st.onchange=fill;d.querySelector(".oiQ").oninput=oTotal;sr.oninput=oTotal;
+ d.querySelector(".oiX").onclick=()=>{if(document.querySelectorAll("#oItems .oit").length>1){d.remove();oTotal()}};
+ fill();return d}
+function oiReset(){$("#oItems").innerHTML="";$("#oItems").appendChild(oiRow());$("#oFrete").value="";$("#oFretePago").checked=false;$("#oPago").value="";$("#oEnd").value="";$("#oMsg").textContent="";oTotal()}
+$("#oAddIt").onclick=()=>{$("#oItems").appendChild(oiRow())};
 function drawOrders(){
  const hoje=new Date();hoje.setHours(0,0,0,0);
  $("#ob").innerHTML=D.ped.length?[...D.ped].sort((a,b)=>(a.inicio_producao||"9999").localeCompare(b.inicio_producao||"9999")).map(o=>{
   const atr=o.inicio_producao&&new Date(o.inicio_producao+"T00:00:00")<hoje&&["orcamento","confirmado"].includes(o.status);
-  const cl=o.clientes?o.clientes.nome+" "+o.clientes.sobrenome:"",its=(o.pedido_itens||[]).map(i=>`${i.quantidade}× ${i.produtos?i.produtos.nome:"?"}`).join(", ");
-  return `<tr data-id="${o.id}"><td><b>${fmtD(o.inicio_producao)}</b>${atr?' <span class="tag bad">Atrasado</span>':""}</td><td>${esc(o.codigo)}<br><small>${esc(cl)}</small></td><td style="white-space:normal;min-width:140px">${esc(its)}</td><td><input type="date" data-f="data_entrega" value="${o.data_entrega||""}" style="min-width:140px"></td><td><select data-f="cura_dias">${[7,8,9,10].map(n=>`<option${n===o.cura_dias?" selected":""}>${n}</option>`).join("")}</select></td><td><input type="number" min="0" data-f="folga_dias" value="${o.folga_dias}" style="width:68px"></td><td><select data-f="status">${STS.map(s=>`<option value="${s}"${s===o.status?" selected":""}>${STL[s]}</option>`).join("")}</select></td><td><button class="ghost" data-x="${o.id}">Remover</button></td></tr>`}).join(""):'<tr><td colspan="8" class="empty">Nenhum pedido ainda. Os pedidos dos clientes aparecem aqui.</td></tr>';
+  const cl=o.clientes?o.clientes.nome+" "+o.clientes.sobrenome:"",its=(o.pedido_itens||[]).map(i=>`${i.quantidade}× ${i.produtos?i.produtos.nome:"?"}${i.tamanho?" "+i.tamanho+" g":""}`).join(", ");
+  return `<tr data-id="${o.id}"><td><b>${fmtD(o.inicio_producao)}</b>${atr?' <span class="tag bad">Atrasado</span>':""}</td><td>${esc(o.codigo)}<br><small>${esc(cl)}</small></td><td style="white-space:normal;min-width:140px">${esc(its)}</td><td><input type="date" data-f="data_entrega" value="${o.data_entrega||""}" style="min-width:140px"></td><td><select data-f="cura_dias">${[7,8,9,10].map(n=>`<option${n===o.cura_dias?" selected":""}>${n}</option>`).join("")}</select></td><td><input type="number" min="0" data-f="folga_dias" value="${o.folga_dias}" style="width:68px"></td><td><input type="number" min="0" step="0.01" data-f="frete" value="${o.frete!=null?o.frete:""}" placeholder="0,00" style="width:86px"></td><td><select data-f="status">${STS.map(s=>`<option value="${s}"${s===o.status?" selected":""}>${STL[s]}</option>`).join("")}</select></td><td><button class="ghost" data-x="${o.id}">Remover</button></td></tr>`}).join(""):'<tr><td colspan="9" class="empty">Nenhum pedido ainda. Os pedidos dos clientes aparecem aqui.</td></tr>';
 }
 $("#ob").onchange=async e=>{const t=e.target,f=t.dataset.f;if(!f)return;const id=+t.closest("tr").dataset.id;let v=t.value;
- if(f==="data_entrega")v=v||null;else if(f!=="status")v=Math.max(0,+v);
+ if(f==="data_entrega")v=v||null;else if(f==="frete")v=v===""||v==null?null:Math.max(0,+v);else if(f!=="status")v=Math.max(0,+v);
  const r=await sb.from("pedidos").update({[f]:v}).eq("id",id);if(r.error)fail(r.error);await load("ped");drawOrders()};
 $("#ob").onclick=async e=>{const b=e.target.closest("button");if(!b||!confirm("Remover este pedido?"))return;
  const r=await sb.from("pedidos").delete().eq("id",+b.dataset.x);if(r.error)return fail(r.error);await load("ped");drawOrders()};
 $("#addO").onclick=async()=>{
- const cid=+$("#oN").value,pid=+$("#oP").value,q=Math.max(1,Math.floor(num("oQ")));
- if(!cid){openCli();return}
- const p=await sb.from("pedidos").insert({cliente_id:cid,data_entrega:$("#oD").value||null,status:"confirmado"}).select("id").single();
- if(p.error)return fail(p.error);
- const it=await sb.from("pedido_itens").insert({pedido_id:p.data.id,produto_id:pid,quantidade:q});
- if(it.error)return fail(it.error);
- await load("ped");drawOrders()};
+ const cid=+$("#oN").value;if(!cid){openCli();return}
+ const its=[...document.querySelectorAll("#oItems .oit")].map(d=>({produto_id:+d.querySelector(".oiP").value,tamanho:+d.querySelector(".oiT").value,quantidade:Math.max(1,Math.floor(+d.querySelector(".oiQ").value||1)),preco_unit:Math.max(0,+d.querySelector(".oiPr").value||0)})).filter(i=>i.produto_id);
+ if(!its.length){$("#oMsg").style.color="";$("#oMsg").textContent="Adicione ao menos um item.";return}
+ const fr=Math.max(0,+$("#oFrete").value||0),pg=Math.max(0,+$("#oPago").value||0),end=$("#oEnd").value.trim();
+ $("#oMsg").style.color="";$("#oMsg").textContent="";$("#addO").disabled=true;
+ try{
+  const p=await sb.from("pedidos").insert({cliente_id:cid,data_entrega:$("#oD").value||null,status:"confirmado",...(fr>0?{frete:fr}:{}),...(end?{endereco_entrega:end}:{})}).select("id,codigo").single();
+  if(p.error)throw p.error;
+  const it=await sb.from("pedido_itens").insert(its.map(i=>({...i,pedido_id:p.data.id})));
+  if(it.error)throw it.error;
+  const lns=[],dh=hojeISO();
+  if(pg>0)lns.push({tipo:"entrada",categoria:"pedido",forma:$("#oForma").value,valor:pg,data:dh,pedido_id:p.data.id,descricao:`Pedido ${p.data.codigo}`,origem:"pedido"});
+  if($("#oFretePago").checked&&fr>0)lns.push({tipo:"entrada",categoria:"frete",forma:$("#oFreteForma").value,valor:fr,data:dh,pedido_id:p.data.id,descricao:`Frete do pedido ${p.data.codigo}`,origem:"pedido"});
+  if(lns.length){const cx=await sb.from("caixa_lancamentos").insert(lns);if(cx.error)throw cx.error}
+  oiReset();await load("ped");drawOrders();if(window.__cxReload)await window.__cxReload();
+  $("#oMsg").style.color="var(--ok)";$("#oMsg").textContent=`Pedido ${p.data.codigo} criado${lns.length?" · valores lançados no Caixa":""}.`;
+ }catch(e){$("#oMsg").style.color="";$("#oMsg").textContent="Não foi possível criar o pedido: "+(e.message||e)}
+ $("#addO").disabled=false};
 // ---- acesso ----
 const gm=t=>{$("#gm").textContent=t};
 async function entrar(user){
  const r=await sb.from("profiles").select("role").eq("id",user.id).single();
  if(r.error||!r.data||r.data.role!=="admin"||String(user.email||"").trim().toLowerCase()!=="karenalmeidaalves@gmail.com"){gm("Esta conta não tem acesso de administrador.");await sb.auth.signOut();return}
  try{await load("ins","cli","prod","ped","cfg")}catch(e){gm("Não foi possível carregar os dados: "+e.message);return}
- aplicarCfg();drawStock();drawCli();drawProd();drawOrders();$("#gate").style.display="none";
+ aplicarCfg();drawStock();drawCli();drawProd();oiReset();drawOrders();$("#gate").style.display="none";
 }
 $("#gb").onclick=async()=>{
  if(!sb){gm("O site ainda não está conectado ao banco de dados (config.js).");return}
@@ -520,7 +560,7 @@ const t0=new Date(),hojeK=key(t0.getFullYear(),t0.getMonth(),t0.getDate());
 let vy=t0.getFullYear(),vm=t0.getMonth(),sel=hojeK;
 const G=document.getElementById("cGrid");
 const nm=o=>o.clientes?o.clientes.nome+" "+o.clientes.sobrenome:"";
-const its=o=>(o.pedido_itens||[]).map(i=>i.quantidade+"× "+(i.produtos?i.produtos.nome:"?")).join(", ");
+const its=o=>(o.pedido_itens||[]).map(i=>i.quantidade+"× "+(i.produtos?i.produtos.nome:"?")+(i.tamanho?" "+i.tamanho+" g":"")).join(", ");
 function evs(){const m={};const add=(k,e)=>{if(k)(m[k]=m[k]||[]).push(e)};
  (typeof D!=="undefined"?D.ped:[]).forEach(o=>{if(o.status==="cancelado")return;
   const atr=o.inicio_producao&&o.inicio_producao<hojeK&&["orcamento","confirmado"].includes(o.status);
@@ -547,7 +587,11 @@ const MSG={orcamento:"recebemos o seu pedido e vou confirmar os detalhes com voc
 function avisar(id){const o=D.ped.find(x=>x.id===id);if(!o)return;const c=o.clientes||{};
  let d=(c.telefone||"").replace(/\D/g,"");if(!d){alert("Este cliente não tem telefone cadastrado. Preencha em Clientes.");return}if(d.length<=11)d="55"+d;
  let t=`Olá, ${c.nome||""}! Sobre o pedido ${o.codigo}: ${MSG[o.status]||"o status do seu pedido mudou."}`;
+ const itA=(o.pedido_itens||[]).map(i=>`${i.quantidade}x ${i.produtos?i.produtos.nome:"vela"}${i.tamanho?" "+i.tamanho+" g":""}`).join(", ");
+ if(itA)t+=`\nItens: ${itA}.`;
  if(o.data_entrega&&!["entregue","cancelado"].includes(o.status))t+=`\nEntrega prevista: ${fmtD(o.data_entrega)}.`;
+ const endA=(o.endereco_entrega||"").trim();
+ if(endA)t+=`\nEndereço de entrega: ${endA}.`;else if(o.cep_entrega)t+=`\nCEP de entrega: ${o.cep_entrega}.`;
  t+="\nK Lume";
  window.open("https://wa.me/"+d+"?text="+encodeURIComponent(t),"_blank","noopener")}
 document.getElementById("ob").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;e.stopPropagation();avisar(+b.dataset.w)},true);
@@ -653,7 +697,7 @@ document.querySelector('nav [data-t="frt"]').addEventListener("click",fLoad);
 // ---- fluxo de caixa ----
 (()=>{
 const FORMAS={pix:"Pix",dinheiro:"Dinheiro",credito:"Crédito",debito:"Débito",outro:"Outro"};
-const CATS={entrada:{pedido:"Pedido",outro:"Outro"},saida:{insumos:"Insumos/material",frete:"Frete/envio",embalagem:"Embalagem",outro:"Outro"}};
+const CATS={entrada:{pedido:"Pedido",frete:"Frete",outro:"Outro"},saida:{insumos:"Insumos/material",frete:"Frete/envio",embalagem:"Embalagem",outro:"Outro"}};
 const MSC=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 if(typeof D!=="undefined"&&!D.cx)D.cx=[];
 L.cx=()=>sb.from("caixa_lancamentos").select("*").order("data",{ascending:false});
@@ -728,10 +772,30 @@ $("#pgSave").onclick=async()=>{
  $("#pgdlg").close();try{await load("cx")}catch(x){}drawCx();drawPgTags();
 };
 document.getElementById("ob").addEventListener("click",e=>{const b=e.target.closest("button[data-pg]");if(!b)return;e.stopPropagation();abrePg(+b.dataset.pg)},true);
+document.getElementById("ob").addEventListener("click",e=>{const b=e.target.closest("button[data-fc]");if(!b)return;e.stopPropagation();abreFc(+b.dataset.fc)},true);
+function abreFc(id){
+ const o=D.ped.find(x=>x.id===id);if(!o)return;
+ $("#fcInfo").textContent=`Pedido ${o.codigo} · ${o.clientes?o.clientes.nome+" "+o.clientes.sobrenome:""}`;
+ const frs=(D.cx||[]).filter(x=>x.tipo==="entrada"&&x.pedido_id===id&&x.categoria==="frete");
+ $("#fcList").innerHTML=frs.length?'<p class="hint">Frete já registrado: '+frs.map(x=>`${R(x.valor)} em ${fmtD(x.data)} (${FORMAS[x.forma]||x.forma})`).join(" · ")+'.</p>':'<p class="hint">Registre aqui quando o cliente pagar o frete'+(o.frete!=null?` (valor do pedido: ${R(o.frete)})`:"")+'.</p>';
+ $("#fcVal").value=o.frete!=null?Number(o.frete).toFixed(2):"";$("#fcData").value=hojeS;$("#fcForma").value="pix";$("#fcErr").textContent="";
+ $("#fcdlg").dataset.id=id;$("#fcdlg").showModal();
+}
+$("#fcCan").onclick=()=>$("#fcdlg").close();
+$("#fcSave").onclick=async()=>{
+ const v=Number($("#fcVal").value);
+ if(!(v>0)){$("#fcErr").textContent="Informe um valor maior que zero.";return}
+ if(!$("#fcData").value){$("#fcErr").textContent="Informe a data.";return}
+ const id=+$("#fcdlg").dataset.id,o=D.ped.find(x=>x.id===id);
+ const r=await sb.from("caixa_lancamentos").insert({tipo:"entrada",categoria:"frete",forma:$("#fcForma").value,valor:v,data:$("#fcData").value,pedido_id:id,descricao:`Frete do pedido ${o?o.codigo:""}`,origem:"pedido"});
+ if(r.error){$("#fcErr").textContent=msgErro(r.error);return}
+ $("#fcdlg").close();try{await load("cx")}catch(x){}drawCx();drawPgTags();
+};
 function drawPgTags(){document.querySelectorAll("#ob tr[data-id]").forEach(tr=>{const id=+tr.dataset.id,td=tr.lastElementChild;
- if(td&&!td.querySelector("[data-pg]"))td.insertAdjacentHTML("afterbegin",`<button type="button" class="ghost" data-pg="${id}" style="margin-right:6px">Registrar pagamento</button>`);
- const tc=tr.children[1];if(!tc)return;const old=tc.querySelector(".pgtag");if(old)old.remove();
- if((D.cx||[]).some(x=>x.tipo==="entrada"&&x.pedido_id===id))tc.insertAdjacentHTML("beforeend",`<br><span class="tag ok pgtag">Pagamento registrado</span>`)})}
+ if(td&&!td.querySelector("[data-pg]"))td.insertAdjacentHTML("afterbegin",`<button type="button" class="ghost" data-pg="${id}" style="margin-right:6px">Registrar pagamento</button> <button type="button" class="ghost" data-fc="${id}" style="margin-right:6px">Registrar frete</button>`);
+ const tc=tr.children[1];if(!tc)return;tc.querySelectorAll(".pgtag").forEach(x=>x.remove());
+ if((D.cx||[]).some(x=>x.tipo==="entrada"&&x.pedido_id===id&&x.categoria!=="frete"))tc.insertAdjacentHTML("beforeend",`<br><span class="tag ok pgtag">Pagamento registrado</span>`);
+ if((D.cx||[]).some(x=>x.tipo==="entrada"&&x.pedido_id===id&&x.categoria==="frete"))tc.insertAdjacentHTML("beforeend",`<br><span class="tag ok pgtag">Frete pago</span>`)})}
 const odo=window.drawOrders;window.drawOrders=function(){odo.apply(this,arguments);drawPgTags()};
 // ---- registrar compra (estoque) ----
 function abreBu(id){
@@ -762,6 +826,7 @@ async function initCx(){try{await load("cx");$("#cxAviso").hidden=true}catch(e){
 if(window.entrar){const oe=window.entrar;window.entrar=async function(){await oe.apply(this,arguments);if($("#gate").style.display==="none")initCx()}};
 // se a sessao ja estava carregada quando este script rodou, inicia agora
 if($("#gate")&&$("#gate").style.display==="none")initCx();else{drawPgTags();buInject()}
+window.__cxReload=async()=>{try{await load("cx")}catch(x){}drawCx();drawPgTags()};
 })();
 
 </script>
