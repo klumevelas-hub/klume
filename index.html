@@ -124,19 +124,6 @@ dialog#cart{overflow-y:auto}#ci{min-height:96px}
 #gst .fi{margin-top:6px}#gst .lk{margin-top:8px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 .ic button.on::after{content:"";position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#3f9b6a}
 .pd{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
-.oc{text-align:left;border:1px solid var(--line);padding:14px 16px;margin-top:12px}
-.oc .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.oc .t b{font:400 24px "Cormorant Garamond",Georgia,serif;letter-spacing:.1em}
-.oc .t span{color:var(--mut);font-size:12px}
-.oc .it{margin:6px 0 0;color:var(--mut);font-size:14px}
-.pg{display:flex;gap:4px;margin:12px 0 6px}
-.pg i{flex:1;height:3px;background:var(--line);display:block}
-.pg i.on{background:var(--ink)}
-.oc .os{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.oc .ds{margin:4px 0 0;color:var(--mut);font-size:13px}
-.oc .en{margin:8px 0 0;font-size:14px}
-.oc.cx .os{color:var(--mut)}
 .nt.ok{border:1px solid var(--ink);padding:12px 14px;color:var(--ink);font-size:14px;line-height:1.5;text-align:left}
 .nav2{font-size:15px;white-space:nowrap;background:none;border:0;color:var(--ink);cursor:pointer;font-family:inherit;padding:0}
 .nav2:hover{text-decoration:underline;text-underline-offset:6px}
@@ -146,7 +133,6 @@ dialog#login{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 #frt .b2{height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 #frt label{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer}#frt label input{width:auto;margin:0}
 #frt .nt{margin:8px 0 0;min-height:0}
-dialog#mpd{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 .ph2{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 .dsc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:13px;line-height:1.4;margin:-4px 2px 10px}
 [hidden]{display:none!important}
@@ -217,21 +203,7 @@ dialog#mpd{width:min(480px,94vw);max-height:90dvh;overflow:auto}
 
 <dialog id="gmod" aria-label="Criar conta"><h3>Ganhe 5% off</h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">antes de finalizar</p><p style="margin:16px 0 0;line-height:1.5">Crie uma conta e ganhe <b style="font-weight:500">5% de desconto na primeira compra</b>, além de acumular pontos para trocar por produtos depois.</p><button class="bt" id="gmc" style="margin-top:22px">CRIAR CONTA</button><button class="bt" id="gms" style="margin-top:10px;background:none;color:var(--ink)">CONTINUAR SEM CADASTRO</button></dialog>
 
-<dialog id="mpd" aria-label="Meus pedidos"><h3>Meus pedidos</h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">acompanhe o status</p><div class="ph2"><span></span><button class="lk" id="atu2" style="margin:0">Atualizar</button></div><div id="ped2" style="text-align:left;margin:0 0 14px"></div><button class="lk" id="mpx">Fechar</button></dialog>
 
-<dialog id="login" aria-label="Minha conta">
-<div id="vAuth">
-<h3 id="aT">Entrar</h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">acesse a sua conta</p>
-<div id="fN" hidden><label for="ln">Nome</label><input class="fi" id="ln" autocomplete="given-name"><label for="ls">Sobrenome</label><input class="fi" id="ls" autocomplete="family-name"><label for="lt">Telefone (WhatsApp)</label><input class="fi" id="lt" type="tel" autocomplete="tel"></div>
-<label for="le">E-mail</label><input class="fi" id="le" type="email" autocomplete="email">
-<label for="lp">Senha</label><input class="fi" id="lp" type="password" autocomplete="current-password">
-<button class="bt" id="lgo" style="margin-top:22px">ENTRAR</button>
-<p class="nt" id="lm" role="status"></p>
-<button class="lk" id="tg">Ainda não tem conta? Criar conta</button><br><button class="lk" id="fg">Esqueci a senha</button><br><button class="lk" id="rs" hidden>Reenviar e-mail de confirmação</button>
-</div>
-<div id="vConta" hidden><h3>Minha conta</h3><p class="nt" id="cE"></p><div class="ph2" id="ph2"><b style="font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Meus pedidos</b><button class="lk" id="atu" style="margin:0">Atualizar</button></div><div id="ped" style="text-align:left;margin:0 0 14px"></div><a class="bt" id="adm" href="admin.html?v=3" hidden style="margin-bottom:8px">ÁREA ADMINISTRATIVA</a><button class="bt" id="sair">SAIR</button></div>
-<button class="lk" id="lx">Fechar</button>
-</dialog>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
@@ -331,7 +303,7 @@ $("#ci").onchange=e=>{const s=e.target.closest("select");if(!s||s.dataset.d!=="t
  const o=cart.findIndex((c,j)=>j!==k&&c.n===cart[k].n&&c.t===t);
  if(o>=0){cart[o].q+=cart[k].q;cart.splice(k,1)}else cart[k].t=t;saveC();drawCart()};
 const bd=(d,e)=>{const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()};
-["#dlg","#cart","#login"].forEach(id=>$(id).addEventListener("click",e=>bd($(id),e)));
+["#dlg","#cart"].forEach(id=>$(id).addEventListener("click",e=>bd($(id),e)));
 $("#crt").onclick=()=>$("#cart").showModal();$("#cx").onclick=()=>$("#cart").close();
 // escolher quantidade
 let atual="",atualId="";
@@ -395,9 +367,9 @@ $("#fdata").onchange=()=>{const v=$("#fdata").value,n=$("#fdn");if(!v){n.textCon
  n.textContent=dias<0?"Essa data já passou. Escolha uma data futura.":dias<17?"Data bem próxima: a Karen confirma no WhatsApp se dá tempo (cura de 7 a 10 dias).":"Anotado. Vamos planejar a produção para entregar nessa data."};
 try{$("#gnome").value=localStorage.getItem("klume-gn")||"";$("#gtel").value=localStorage.getItem("klume-gt")||""}catch(e){}
 $("#gmod").addEventListener("click",e=>bd($("#gmod"),e));
-$("#gmc").onclick=()=>{$("#gmod").close();$("#cart").close();abrirAuth();setModo("criar");msg("Crie a sua conta para ganhar 5% na primeira compra e acumular pontos.");$("#ln").focus()};
+$("#gmc").onclick=()=>{$("#gmod").close();$("#cart").close();location.href="conta.html?nova=1"};
 $("#gms").onclick=()=>{window.__semCad=1;$("#gmod").close();$("#gc").onclick()};
-$("#gent").onclick=()=>{$("#cart").close();abrirAuth();msg("Entre ou crie a sua conta.")};
+$("#gent").onclick=()=>{$("#cart").close();location.href="conta.html"};
 $("#fcep").oninput=e=>{let x=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=x.length>5?x.slice(0,5)+"-"+x.slice(5):x};
 $("#fmodo").onchange=e=>{const r=e.target.closest("input[name=fm]");if(!r)return;FM=r.value;drawFrete(total());if(FM==="motoboy")$("#fend").focus()};
 $("#fcalc").onclick=async()=>{
@@ -419,78 +391,14 @@ drawCart();
 
 // ---- login e banco (Supabase) ----
 const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY&&window.supabase)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY):null;
-let user=null,cli=null,modo="entrar";
-const ST={orcamento:"Orçamento",confirmado:"Confirmado",producao:"Em produção",cura:"Em cura",pronto:"Pronto",entregue:"Entregue",cancelado:"Cancelado"};
-const traduz=m=>/Invalid login/i.test(m)?"E-mail ou senha incorretos. Se acabou de criar a conta, confirme o e-mail primeiro (veja também o spam).":/already registered/i.test(m)?"Este e-mail já tem cadastro.":/not confirmed/i.test(m)?"Seu e-mail ainda não foi confirmado. Abra o e-mail que enviamos (veja também o spam) e clique no link de confirmação.":"Não foi possível concluir. "+m;
-const msg=(t,ok)=>{const e=$("#lm");e.textContent=t;e.className=ok?"nt ok":"nt";$("#rs").hidden=!(ok||/não foi confirmado|ainda não foi confirmado|confirme o e-mail primeiro/i.test(t))};
-function setModo(m){modo=m;const c=m==="criar";$("#aT").textContent=c?"Criar conta":"Entrar";$("#fN").hidden=!c;$("#lgo").textContent=c?"CRIAR CONTA":"ENTRAR";$("#tg").textContent=c?"Já tem conta? Entrar":"Ainda não tem conta? Criar conta";$("#lp").autocomplete=c?"new-password":"current-password"}
-function abrirAuth(){setModo("entrar");msg(sb?"":"O site ainda não está conectado ao banco de dados.");$("#vAuth").hidden=false;$("#vConta").hidden=true;if(!$("#login").open)$("#login").showModal();$("#le").focus()}
-const STEPS=["orcamento","confirmado","producao","cura","pronto","entregue"];
-const STD={orcamento:"Recebemos o seu pedido. A Karen vai confirmar os detalhes com você no WhatsApp.",confirmado:"Pedido confirmado.",producao:"Suas velas estão sendo feitas.",cura:"As velas estão em cura, descansando para liberar o melhor aroma.",pronto:"Pronto! Combine a entrega com a Karen no WhatsApp.",entregue:"Pedido entregue. Obrigada!",cancelado:"Pedido cancelado."};
-const escH=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function carregarPedidos(el){
- el=(el&&el.nodeType===1)?el:$("#ped");
- el.innerHTML='<p class="nt">Carregando…</p>';
- let r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,frete,entrega,pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}).limit(20);
- if(r.error)r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}).limit(20);
- if(r.error){el.innerHTML='<p class="nt">Não foi possível carregar os seus pedidos agora.</p>';return}
- el.innerHTML=(r.data&&r.data.length)?r.data.map(p=>{
-  const i=STEPS.indexOf(p.status),cx=p.status==="cancelado",
-   its=(p.pedido_itens||[]).map(x=>`${x.quantidade}× ${escH(x.produtos?x.produtos.nome:"vela")}`).join(", "),
-   ent=p.data_entrega&&!cx&&p.status!=="entregue"?`<p class="en">Entrega prevista: <b>${new Date(p.data_entrega+"T00:00:00").toLocaleDateString("pt-BR")}</b></p>`:"";
-  return `<div class="oc${cx?" cx":""}"><div class="t"><b>${escH(p.codigo)}</b><span>${new Date(p.created_at).toLocaleDateString("pt-BR")}</span></div>${its?`<p class="it">${its}</p>`:""}${cx?"":`<div class="pg" aria-hidden="true">${STEPS.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>`}<div class="os">${ST[p.status]||escH(p.status)}${cx?"":` · etapa ${i+1} de 6`}</div><p class="ds">${STD[p.status]||""}</p>${ent}${p.entrega==="retirada"?`<p class="en">Retirada com a Karen</p>`:p.entrega==="motoboy"?`<p class="en">Entrega via motoboy (a Karen confirma o valor)</p>`:(p.frete!=null?`<p class="en">Frete estimado: <b>${Number(p.frete)===0?"grátis":brl(Number(p.frete))}</b> (a Karen confirma)</p>`:"")}</div>`}).join(""):'<p class="nt">Você ainda não fez nenhum pedido.</p>';
-}
-async function abrirConta(){
- $("#vAuth").hidden=true;$("#vConta").hidden=false;$("#cE").textContent=user.email;const ad=ehAdmin(user);$("#adm").hidden=!ad;$("#ph2").hidden=ad;$("#ped").hidden=ad;$("#ped").innerHTML="";if(!$("#login").open)$("#login").showModal();
- if(!ad)await carregarPedidos();
-}
-$("#atu").onclick=()=>carregarPedidos($("#ped"));
-async function abrirMeus(){
- if(!sb){alert("O site ainda não está conectado ao banco de dados.");return}
- if(!user){abrirAuth();msg("Entre ou crie a sua conta para ver os seus pedidos.");return}
- if(ehAdmin(user)){abrirConta();return}
- if(!$("#mpd").open)$("#mpd").showModal();
- await carregarPedidos($("#ped2"));
-}
-$("#mp").onclick=abrirMeus;$("#mpn").onclick=abrirMeus;$("#atu2").onclick=()=>carregarPedidos($("#ped2"));$("#mpx").onclick=()=>$("#mpd").close();
-$("#mpd").addEventListener("click",e=>bd($("#mpd"),e));
-$("#acp").onclick=()=>{$("#cart").close();if(user)abrirMeus()};
-$("#lgn").onclick=()=>user?abrirConta():abrirAuth();
-$("#tg").onclick=()=>{setModo(modo==="criar"?"entrar":"criar");msg("")};
-$("#lx").onclick=()=>$("#login").close();
-$("#rs").onclick=async()=>{const email=$("#le").value.trim();if(!sb||!email){msg("Digite o seu e-mail acima.");return}$("#rs").disabled=true;const r=await sb.auth.resend({type:"signup",email});$("#rs").disabled=false;if(r.error){msg("Não foi possível reenviar agora. Tente de novo em alguns minutos.")}else{msg("Reenviamos o e-mail de confirmação para "+email+". Confira também a caixa de spam.",true)}};
-$("#lgo").onclick=async()=>{
- if(!sb){msg("O site ainda não está conectado ao banco de dados.");return}
- const email=$("#le").value.trim(),senha=$("#lp").value;
- if(!email||!senha){msg("Informe e-mail e senha.");return}
- $("#lgo").disabled=true;
- try{
-  if(modo==="criar"){
-   const nome=$("#ln").value.trim(),sobrenome=$("#ls").value.trim(),telefone=$("#lt").value.trim();
-   if(!nome||!sobrenome||!telefone){msg("Informe nome, sobrenome e telefone.");return}
-   if(senha.length<6){msg("A senha precisa ter pelo menos 6 caracteres.");return}
-   const r=await sb.auth.signUp({email,password:senha,options:{data:{nome,sobrenome,telefone}}});
-   if(r.error){msg(traduz(r.error.message));return}
-   if(r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){msg("Este e-mail já tem cadastro. Tente entrar ou use \"Esqueci a senha\".");return}
-   if(!r.data.session){setModo("entrar");msg("Conta criada! Enviamos um e-mail de confirmação para "+email+". Abra o e-mail e clique no link para ativar a conta, depois volte aqui e entre. Confira também a caixa de spam.",true);$("#lm").scrollIntoView({block:"nearest"});return}
-  }else{
-   const r=await sb.auth.signInWithPassword({email,password:senha});
-   if(r.error){msg(traduz(r.error.message));return}
-   if(ehAdmin(r.data.user)){location.href="admin.html?v=3";return}
-  }
-  $("#login").close();
- }finally{$("#lgo").disabled=false}
-};
-$("#fg").onclick=async()=>{
- const email=$("#le").value.trim();
- if(!sb||!email){msg(sb?"Digite o seu e-mail acima.":"O site ainda não está conectado ao banco de dados.");return}
- const r=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
- msg(r.error?"Não foi possível enviar o e-mail agora.":"Enviamos um link para o seu e-mail.");
-};
-$("#sair").onclick=async()=>{await sb.auth.signOut();$("#login").close()};
+let user=null,cli=null;
+const goConta=()=>{location.href="conta.html"};
+$("#mp").onclick=goConta;$("#mpn").onclick=goConta;
+$("#acp").onclick=()=>{$("#cart").close();goConta()};
+$("#lgn").onclick=goConta;
 function novaSenha(){const p=prompt("Digite a nova senha (mínimo 6 caracteres):");if(p&&p.length>=6)sb.auth.updateUser({password:p}).then(r=>alert(r.error?"Não foi possível alterar a senha.":"Senha alterada!"))}
 if(sb){
- sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;cli=null;window.__lg=!!user;drawCart();if(ev==="SIGNED_IN"&&ehAdmin(user)&&$("#login").open&&!$("#vAuth").hidden){location.href="admin.html?v=3";return}$("#lgn").classList.toggle("on",!!user);$("#lgn").setAttribute("aria-label",user?"Minha conta":"Entrar");if(ev==="PASSWORD_RECOVERY")setTimeout(novaSenha,300)});
+ sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;cli=null;window.__lg=!!user;drawCart();$("#lgn").classList.toggle("on",!!user);$("#lgn").setAttribute("aria-label",user?"Minha conta":"Entrar");if(ev==="PASSWORD_RECOVERY")setTimeout(novaSenha,300)});
  const carregaProd=async()=>{let r=await sb.from("produtos").select("id,nome,familia,foto_url,descricao,preco_40,preco_60,preco_100").order("ordem");
  if(r.error)r=await sb.from("produtos").select("id,nome,familia,foto_url").order("ordem");
  if(!r.error&&r.data&&r.data.length){VELAS=r.data.map(p=>({id:p.id,n:p.nome,f:p.familia,foto:p.foto_url,d:p.descricao,p:{40:p.preco_40,60:p.preco_60,100:p.preco_100}}));draw()}};
