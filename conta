@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha conta · K Lume</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mut:#6a6a6a;--line:#e3e3e3;--soft:#f5f3f1;--inv:0;--logo:url(logo.png);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121212;--ink:#f1f1f1;--mut:#a3a3a3;--line:#2c2c2c;--soft:#1b1a19;--inv:1}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121212;--ink:#f1f1f1;--mut:#a3a3a3;--line:#2c2c2c;--soft:#1b1a19;--inv:1}
+html{scroll-padding-top:calc(90px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.serif,h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+.bt{display:block;width:100%;padding:13px;border:0;background:var(--ink);color:var(--bg);font:400 13px Jost,sans-serif;letter-spacing:.12em;cursor:pointer;text-align:center;text-decoration:none}
+.bt:hover{opacity:.88}
+label{display:block;margin:22px 0 6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.lk{margin-top:10px;background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:13px}
+.fi{width:100%;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
+.nt{color:var(--mut);font-size:13px;margin:14px 0 0;min-height:20px}
+.bt:disabled{opacity:.4;cursor:not-allowed}
+.oc{text-align:left;border:1px solid var(--line);padding:14px 16px;margin-top:12px}
+.oc .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.oc .t b{font:400 24px "Cormorant Garamond",Georgia,serif;letter-spacing:.1em}
+.oc .t span{color:var(--mut);font-size:12px}
+.oc .it{margin:6px 0 0;color:var(--mut);font-size:14px}
+.pg{display:flex;gap:4px;margin:12px 0 6px}
+.pg i{flex:1;height:3px;background:var(--line);display:block}
+.pg i.on{background:var(--ink)}
+.oc .os{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.oc .ds{margin:4px 0 0;color:var(--mut);font-size:13px}
+.oc .en{margin:8px 0 0;font-size:14px}
+.oc.cx .os{color:var(--mut)}
+.nt.ok{border:1px solid var(--ink);padding:12px 14px;color:var(--ink);font-size:14px;line-height:1.5;text-align:left}
+.ph2{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.ctg{margin:18px 0 2px;font-size:15px}
+.ctg b{font-weight:500}
+.oc .oh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.oc .ost{font:400 24px "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+.oc .cod{display:block;color:var(--mut);font-size:12px;letter-spacing:.12em;margin-top:2px}
+.tl{display:flex;margin:18px 0 4px}
+.tl .stp{flex:1;text-align:center;position:relative;min-width:0}
+.tl .stp::before{content:"";position:absolute;top:7px;left:-50%;width:100%;height:2px;background:var(--line)}
+.tl .stp:first-child::before{display:none}
+.tl .stp i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);position:relative;z-index:1;box-sizing:border-box}
+.tl .stp span{display:block;margin-top:7px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .stp.dn::before,.tl .stp.at::before{background:var(--ink)}
+.tl .stp.dn i{background:var(--ink);border-color:var(--ink)}
+.tl .stp.at i{background:var(--bg);border-color:var(--ink);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.tl .stp.dn span,.tl .stp.at span{color:var(--ink)}
+.tl .stp.at span{font-weight:500}
+.oc.cx .tl{display:none}
+.oc .wl{display:inline-block;margin-top:12px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ctf{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+.ctf .bt{width:auto;padding:13px 24px}
+@media (max-width:560px){.tl .stp span{font-size:9px;letter-spacing:.02em}.cth h2{font-size:24px}}
+.top2{max-width:860px;margin:0 auto;padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.lgx{width:46px;aspect-ratio:700/535;background:var(--logo) center/contain no-repeat;filter:invert(var(--inv));display:block}
+.volta{font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--line)}
+.card{max-width:420px;margin:0 auto;padding:34px 20px 60px}
+.card h3{font:400 28px "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:26px 20px 70px}
+.cth2{border-bottom:1px solid var(--line);padding-bottom:14px}
+.cth2 h1{font:400 30px "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;margin:0}
+.cth2 .sub{color:var(--mut);font-size:13px;margin:2px 0 0}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+
+</style>
+</head>
+<body>
+<header class="top2"><a class="lgx" href="index.html" aria-label="K Lume · voltar para a loja"></a><a class="volta" href="index.html">&lsaquo; Voltar para a loja</a></header>
+<main id="vAuth" class="card" hidden>
+<h3 id="aT">Entrar</h3><p class="serif" style="margin:2px 0 0;color:var(--mut);font-size:18px">acesse a sua conta</p>
+<div id="fN" hidden><label for="ln">Nome</label><input class="fi" id="ln" autocomplete="given-name"><label for="ls">Sobrenome</label><input class="fi" id="ls" autocomplete="family-name"><label for="lt">Telefone (WhatsApp)</label><input class="fi" id="lt" type="tel" autocomplete="tel"></div>
+<label for="le">E-mail</label><input class="fi" id="le" type="email" autocomplete="email">
+<label for="lp">Senha</label><input class="fi" id="lp" type="password" autocomplete="current-password">
+<button class="bt" id="lgo" style="margin-top:22px">ENTRAR</button>
+<p class="nt" id="lm" role="status"></p>
+<button class="lk" id="tg">Ainda não tem conta? Criar conta</button><br><button class="lk" id="fg">Esqueci a senha</button><br><button class="lk" id="rs" hidden>Reenviar e-mail de confirmação</button>
+</div>
+</main>
+<main id="vConta" class="wrap" hidden>
+ <div class="cth2"><h1>Minha conta</h1><p class="sub" id="ctMail"></p></div>
+ <p class="ctg" id="ctOi"></p>
+ <div class="ph2" id="ctPh"><b style="font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Meus pedidos</b><button class="lk" id="ctAtu" style="margin:0" type="button">Atualizar</button></div>
+ <div id="ctPed" style="text-align:left"></div>
+ <div class="ctf"><a class="bt" id="ctAdm" href="admin.html?v=3" hidden>ÁREA ADMINISTRATIVA</a><button class="bt" id="ctSair" type="button">SAIR</button></div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const CFG=window.KLUME_CONFIG||{};
+const WHATS=CFG.WHATSAPP||"5511900000000";
+const ADMIN_EMAIL="karenalmeidaalves@gmail.com";
+const ehAdmin=u=>!!(u&&u.email&&u.email.trim().toLowerCase()===ADMIN_EMAIL);
+const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY&&window.supabase)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY):null;
+let user=null,modo="entrar";
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+const ST={orcamento:"Orçamento",confirmado:"Confirmado",producao:"Em produção",cura:"Em cura",pronto:"Pronto",entregue:"Entregue",cancelado:"Cancelado"};
+const traduz=m=>/Invalid login/i.test(m)?"E-mail ou senha incorretos. Se acabou de criar a conta, confirme o e-mail primeiro (veja também o spam).":/already registered/i.test(m)?"Este e-mail já tem cadastro.":/not confirmed/i.test(m)?"Seu e-mail ainda não foi confirmado. Abra o e-mail que enviamos (veja também o spam) e clique no link de confirmação.":"Não foi possível concluir. "+m;
+const msg=(t,ok)=>{const e=$("#lm");e.textContent=t;e.className=ok?"nt ok":"nt";$("#rs").hidden=!(ok||/não foi confirmado|ainda não foi confirmado|confirme o e-mail primeiro/i.test(t))};
+function setModo(m){modo=m;const c=m==="criar";$("#aT").textContent=c?"Criar conta":"Entrar";$("#fN").hidden=!c;$("#lgo").textContent=c?"CRIAR CONTA":"ENTRAR";$("#tg").textContent=c?"Já tem conta? Entrar":"Ainda não tem conta? Criar conta";$("#lp").autocomplete=c?"new-password":"current-password"}
+const STEPS=["orcamento","confirmado","producao","cura","pronto","entregue"];
+const STD={orcamento:"Recebemos o seu pedido. A Karen vai confirmar os detalhes com você no WhatsApp.",confirmado:"Pedido confirmado.",producao:"Suas velas estão sendo feitas.",cura:"As velas estão em cura, descansando para liberar o melhor aroma.",pronto:"Pronto! Combine a entrega com a Karen no WhatsApp.",entregue:"Pedido entregue. Obrigada!",cancelado:"Pedido cancelado."};
+const escH=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const STL2={orcamento:"Recebido",confirmado:"Confirmado",producao:"Em produção",cura:"Em cura",pronto:"Pronto",entregue:"Entregue"};
+async function carregarPedidos(el){
+ el=(el&&el.nodeType===1)?el:$("#ctPed");
+ el.innerHTML='<p class="nt">Carregando…</p>';
+ let r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,frete,entrega,endereco_entrega,cep_entrega,pedido_itens(quantidade,tamanho,produtos(nome))").order("created_at",{ascending:false}).limit(20);
+ if(r.error)r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,frete,entrega,pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}).limit(20);
+ if(r.error)r=await sb.from("pedidos").select("id,codigo,status,data_entrega,created_at,pedido_itens(quantidade,produtos(nome))").order("created_at",{ascending:false}).limit(20);
+ if(r.error){el.innerHTML='<p class="nt">Não foi possível carregar os seus pedidos agora.</p>';return}
+ el.innerHTML=(r.data&&r.data.length)?r.data.map(p=>{
+  const i=STEPS.indexOf(p.status),cx=p.status==="cancelado",
+   its=(p.pedido_itens||[]).map(x=>`${x.quantidade}× ${escH(x.produtos?x.produtos.nome:"vela")}${x.tamanho?" "+x.tamanho+" g":""}`).join(", "),
+   ent=p.data_entrega&&!cx&&p.status!=="entregue"?`<p class="en">Entrega prevista: <b>${new Date(p.data_entrega+"T00:00:00").toLocaleDateString("pt-BR")}</b></p>`:"",
+   end=p.endereco_entrega?String(p.endereco_entrega).trim():"",
+   wa="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá! Sobre o meu pedido "+p.codigo+": ");
+  return `<div class="oc${cx?" cx":""}"><div class="oh"><div class="ost">${ST[p.status]||escH(p.status)}</div><span class="cod">${escH(p.codigo)} · ${new Date(p.created_at).toLocaleDateString("pt-BR")}</span></div>${cx?"":`<div class="tl" role="img" aria-label="Acompanhamento do pedido: etapa ${i+1} de 6, ${STL2[p.status]||""}">${STEPS.map((s,k)=>`<div class="stp${k<i?" dn":k===i?" at":""}"><i></i><span>${STL2[s]}</span></div>`).join("")}</div>`}<p class="ds">${STD[p.status]||""}</p>${its?`<p class="it">${its}</p>`:""}${ent}${p.entrega==="retirada"?`<p class="en">Retirada com a Karen</p>`:p.entrega==="motoboy"?`<p class="en">Entrega via motoboy (a Karen confirma o valor)</p>`:(p.frete!=null?`<p class="en">Frete estimado: <b>${Number(p.frete)===0?"grátis":brl(Number(p.frete))}</b> (a Karen confirma)</p>`:"")}${end?`<p class="en">Endereço de entrega: ${escH(end)}</p>`:(p.cep_entrega?`<p class="en">CEP de entrega: ${escH(p.cep_entrega)}</p>`:"")}<a class="wl" target="_blank" rel="noopener" href="${wa}">Falar com a Karen sobre este pedido</a></div>`}).join(""):'<p class="nt">Você ainda não fez nenhum pedido.</p>';
+}
+
+function mostraAuth(){user=null;$("#vConta").hidden=true;$("#vAuth").hidden=false;setModo("entrar");msg(sb?"":"O site ainda não está conectado ao banco de dados.")}
+async function mostraConta(){
+ if(!user){mostraAuth();return}
+ $("#vAuth").hidden=true;$("#vConta").hidden=false;
+ const ad=ehAdmin(user);$("#ctAdm").hidden=!ad;$("#ctPh").hidden=ad;$("#ctPed").hidden=ad;$("#ctPed").innerHTML="";
+ $("#ctMail").textContent=user.email;
+ $("#ctOi").innerHTML=ad?"Acesso de administradora.":"Aqui você acompanha cada etapa do seu pedido, da produção à entrega.";
+ if(!ad){
+  carregarPedidos($("#ctPed"));
+  try{const c=await sb.from("clientes").select("nome,sobrenome").eq("user_id",user.id).maybeSingle();if(c&&c.data&&c.data.nome)$("#ctOi").innerHTML=`Olá, <b>${escH(c.data.nome)}</b>! Aqui você acompanha cada etapa do seu pedido.`}catch(e){}
+ }
+}
+$("#tg").onclick=()=>{setModo(modo==="criar"?"entrar":"criar");msg("")};
+$("#rs").onclick=async()=>{const email=$("#le").value.trim();if(!sb||!email){msg("Digite o seu e-mail acima.");return}$("#rs").disabled=true;const r=await sb.auth.resend({type:"signup",email});$("#rs").disabled=false;if(r.error){msg("Não foi possível reenviar agora. Tente de novo em alguns minutos.")}else{msg("Reenviamos o e-mail de confirmação para "+email+". Confira também a caixa de spam.",true)}};
+$("#lgo").onclick=async()=>{
+ if(!sb){msg("O site ainda não está conectado ao banco de dados.");return}
+ const email=$("#le").value.trim(),senha=$("#lp").value;
+ if(!email||!senha){msg("Informe e-mail e senha.");return}
+ $("#lgo").disabled=true;
+ try{
+  if(modo==="criar"){
+   const nome=$("#ln").value.trim(),sobrenome=$("#ls").value.trim(),telefone=$("#lt").value.trim();
+   if(!nome||!sobrenome||!telefone){msg("Informe nome, sobrenome e telefone.");return}
+   if(senha.length<6){msg("A senha precisa ter pelo menos 6 caracteres.");return}
+   const r=await sb.auth.signUp({email,password:senha,options:{data:{nome,sobrenome,telefone}}});
+   if(r.error){msg(traduz(r.error.message));return}
+   if(r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){msg("Este e-mail já tem cadastro. Tente entrar ou use \"Esqueci a senha\".");return}
+   if(!r.data.session){setModo("entrar");msg("Conta criada! Enviamos um e-mail de confirmação para "+email+". Abra o e-mail e clique no link para ativar a conta, depois volte aqui e entre. Confira também a caixa de spam.",true);$("#lm").scrollIntoView({block:"nearest"});return}
+   user=r.data.user;
+  }else{
+   const r=await sb.auth.signInWithPassword({email,password:senha});
+   if(r.error){msg(traduz(r.error.message));return}
+   if(ehAdmin(r.data.user)){location.href="admin.html?v=3";return}
+   user=r.data.user;
+  }
+  mostraConta();
+ }finally{$("#lgo").disabled=false}
+};
+$("#fg").onclick=async()=>{
+ const email=$("#le").value.trim();
+ if(!sb||!email){msg(sb?"Digite o seu e-mail acima.":"O site ainda não está conectado ao banco de dados.");return}
+ const r=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ msg(r.error?"Não foi possível enviar o e-mail agora.":"Enviamos um link para o seu e-mail.");
+};
+$("#ctAtu").onclick=()=>carregarPedidos($("#ctPed"));
+$("#ctSair").onclick=async()=>{try{await sb.auth.signOut()}catch(e){}mostraAuth()};
+function novaSenha(){const p=prompt("Digite a nova senha (mínimo 6 caracteres):");if(p&&p.length>=6)sb.auth.updateUser({password:p}).then(r=>alert(r.error?"Não foi possível alterar a senha.":"Senha alterada!"))}
+if(sb){
+ sb.auth.onAuthStateChange((ev,s)=>{
+  if(ev==="PASSWORD_RECOVERY"){if(s&&s.user)user=s.user;setTimeout(novaSenha,300);return}
+  if(ev==="SIGNED_OUT"){mostraAuth();return}
+  if(s&&s.user){const novo=!user;user=s.user;if(novo)mostraConta()}
+ });
+ sb.auth.getSession().then(r=>{
+  const u=r&&r.data&&r.data.session?r.data.session.user:null;
+  if(u){user=u;mostraConta()}
+  else{
+   mostraAuth();
+   if(/[?&]nova=1/.test(location.search)){setModo("criar");msg("Crie a sua conta para ganhar 5% na primeira compra e acumular pontos.")}
+  }
+ });
+}else mostraAuth();
+</script>
+</body>
+</html>
