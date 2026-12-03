@@ -56,6 +56,12 @@ th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .empty{color:var(--mut);padding:16px 0}
 .hint{color:var(--mut);font-size:14px;margin:0 0 14px}
 dialog{border:1px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);padding:24px;width:min(460px,92vw)}
+#aldlg{max-height:86dvh;overflow:auto}
+#alList{margin-top:12px}
+.al{border-left:2px solid var(--gold);background:var(--soft);padding:8px 10px;margin:0 0 8px;font-size:14px;line-height:1.4}
+.al.al-canc{border-left-color:var(--bad);color:var(--bad)}
+.al.al-novo{border-left-color:var(--ok)}
+#alBell b{color:var(--gold);font-weight:600}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);font:300 16px Jost,system-ui,sans-serif;resize:vertical}
 a{color:var(--ink);text-underline-offset:4px}
@@ -152,7 +158,7 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 <label>E-mail<input id="ge" type="email" autocomplete="email"></label>
 <label>Senha<input id="gp" type="password" autocomplete="current-password"></label>
 <button class="btn" id="gb" style="width:100%">Entrar</button><p class="err" id="gm" role="alert" style="margin-top:10px"></p></div></div>
-<header><button id="mn" type="button" aria-label="Abrir menu" aria-expanded="false">&#9776;</button><div><h1>Ateliê de velas</h1><small>Painel administrativo</small></div><small id="hoje"></small> <button class="ghost" id="out">Sair</button></header>
+<header><button id="mn" type="button" aria-label="Abrir menu" aria-expanded="false">&#9776;</button><div><h1>Ateliê de velas</h1><small>Painel administrativo</small></div><small id="hoje"></small> <button class="ghost" id="alBell" type="button" hidden>Alertas <b id="alN"></b></button> <button class="ghost" id="out">Sair</button></header>
 <div id="nv"></div>
 <nav role="tablist" id="sidenav">
 <button role="tab" data-t="calc" aria-selected="true">Calculadora</button>
@@ -278,6 +284,12 @@ nav .so:hover,nav .so:focus-visible{color:var(--ink);outline:0}
 <div style="margin-top:14px"><button class="btn" id="cxNe" type="button">+ Nova entrada</button> <button class="ghost" id="cxNs" type="button" style="padding:9px 16px">+ Nova saída</button></div>
 </div>
 </section>
+
+<dialog id="aldlg" aria-label="Alertas">
+<h2>Alertas</h2>
+<div id="alList"></div>
+<div class="act"><button class="btn" id="alOk" type="button">Entendi</button></div>
+</dialog>
 
 <dialog id="xdlg">
 <h2 id="xTit">Nova entrada</h2>
@@ -423,10 +435,10 @@ function drawStock(){
 }
 $("#eb").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const id=+b.dataset.i,a=b.dataset.a,it=D.ins.find(x=>x.id===id);
  const r=a==="x"?await sb.from("insumos").delete().eq("id",id):await sb.from("insumos").update({quantidade:Math.max(0,r3(Number(it.quantidade)+(a==="+"?1:-1)))}).eq("id",id);
- if(r.error)return fail(r.error);await load("ins");drawStock()};
+ if(r.error)return fail(r.error);await load("ins");drawStock();salvaSnap()};
 $("#addE").onclick=async()=>{const n=$("#nN").value.trim();if(!n){$("#nN").focus();return}
  const r=await sb.from("insumos").insert({nome:n,quantidade:num("nQ"),unidade:$("#nU").value,preco:num("nP"),minimo:num("nM")});
- if(r.error)return fail(r.error);$("#nN").value="";await load("ins");drawStock()};
+ if(r.error)return fail(r.error);$("#nN").value="";await load("ins");drawStock();salvaSnap()};
 // ---- produzir lote (baixa no estoque) ----
 const SEL=[["sCera","cera"],["sEss","ess"],["sPote","pote"],["sPav","pavio"],["sEmb","embalagem"]];
 function fillSel(){
@@ -449,7 +461,7 @@ $("#prod").onclick=async()=>{
  if(falta.length){m.textContent="Estoque insuficiente em: "+falta.map(x=>x.it.nome).join(", ")+". Nada foi descontado.";return}
  const rs=await Promise.all(uses.map(x=>sb.from("insumos").update({quantidade:r3(Number(x.it.quantidade)-x.amt)}).eq("id",x.it.id)));
  const er=rs.find(r=>r.error);if(er)return fail(er.error);
- await load("ins");drawStock();
+ await load("ins");drawStock();salvaSnap();
  m.textContent="Lote registrado ("+q+" velas). Baixa: "+uses.map(x=>x.txt).join("; ")+".";
 };
 // ---- clientes ----
@@ -502,9 +514,9 @@ function drawOrders(){
 }
 $("#ob").onchange=async e=>{const t=e.target,f=t.dataset.f;if(!f)return;const id=+t.closest("tr").dataset.id;let v=t.value;
  if(f==="data_entrega")v=v||null;else if(f==="frete")v=v===""||v==null?null:Math.max(0,+v);else if(f!=="status")v=Math.max(0,+v);
- const r=await sb.from("pedidos").update({[f]:v}).eq("id",id);if(r.error)fail(r.error);await load("ped");drawOrders()};
+ const r=await sb.from("pedidos").update({[f]:v}).eq("id",id);if(r.error)fail(r.error);await load("ped");drawOrders();salvaSnap()};
 $("#ob").onclick=async e=>{const b=e.target.closest("button");if(!b||!confirm("Remover este pedido?"))return;
- const r=await sb.from("pedidos").delete().eq("id",+b.dataset.x);if(r.error)return fail(r.error);await load("ped");drawOrders()};
+ const r=await sb.from("pedidos").delete().eq("id",+b.dataset.x);if(r.error)return fail(r.error);await load("ped");drawOrders();salvaSnap()};
 $("#addO").onclick=async()=>{
  const cid=+$("#oN").value;if(!cid){openCli();return}
  const its=[...document.querySelectorAll("#oItems .oit")].map(d=>({produto_id:+d.querySelector(".oiP").value,tamanho:+d.querySelector(".oiT").value,quantidade:Math.max(1,Math.floor(+d.querySelector(".oiQ").value||1)),preco_unit:Math.max(0,+d.querySelector(".oiPr").value||0)})).filter(i=>i.produto_id);
@@ -520,7 +532,7 @@ $("#addO").onclick=async()=>{
   if(pg>0)lns.push({tipo:"entrada",categoria:"pedido",forma:$("#oForma").value,valor:pg,data:dh,pedido_id:p.data.id,descricao:`Pedido ${p.data.codigo}`,origem:"pedido"});
   if($("#oFretePago").checked&&fr>0)lns.push({tipo:"entrada",categoria:"frete",forma:$("#oFreteForma").value,valor:fr,data:dh,pedido_id:p.data.id,descricao:`Frete do pedido ${p.data.codigo}`,origem:"pedido"});
   if(lns.length){const cx=await sb.from("caixa_lancamentos").insert(lns);if(cx.error)throw cx.error}
-  oiReset();await load("ped");drawOrders();if(window.__cxReload)await window.__cxReload();
+  oiReset();await load("ped");drawOrders();salvaSnap();if(window.__cxReload)await window.__cxReload();
   $("#oMsg").style.color="var(--ok)";$("#oMsg").textContent=`Pedido ${p.data.codigo} criado${lns.length?" · valores lançados no Caixa":""}.`;
  }catch(e){$("#oMsg").style.color="";$("#oMsg").textContent="Não foi possível criar o pedido: "+(e.message||e)}
  $("#addO").disabled=false};
@@ -530,7 +542,7 @@ async function entrar(user){
  const r=await sb.from("profiles").select("role").eq("id",user.id).single();
  if(r.error||!r.data||r.data.role!=="admin"||String(user.email||"").trim().toLowerCase()!=="karenalmeidaalves@gmail.com"){gm("Esta conta não tem acesso de administrador.");await sb.auth.signOut();return}
  try{await load("ins","cli","prod","ped","cfg")}catch(e){gm("Não foi possível carregar os dados: "+e.message);return}
- aplicarCfg();drawStock();drawCli();drawProd();oiReset();drawOrders();$("#gate").style.display="none";
+ aplicarCfg();drawStock();drawCli();drawProd();oiReset();drawOrders();$("#gate").style.display="none";checkAlertas();
 }
 $("#gb").onclick=async()=>{
  if(!sb){gm("O site ainda não está conectado ao banco de dados (config.js).");return}
@@ -544,6 +556,37 @@ $("#gb").onclick=async()=>{
 };
 $("#gp").onkeydown=e=>{if(e.key==="Enter")$("#gb").click()};
 $("#out").onclick=()=>{if(window.__saindo)return;window.__saindo=1;const go=()=>location.replace(new URL("index.html?s="+Date.now(),location.href).href);try{if(sb)sb.auth.signOut({scope:"local"}).catch(()=>{})}catch(e){}try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)}catch(e){}setTimeout(go,250);setTimeout(()=>{location.href="index.html"},1500)};
+// ALERTAS: modal de novidades ao abrir o painel
+const ALK="kl-alert-snap-v1";
+const alBrl=v=>"R$ "+Number(v).toFixed(2).replace(".",",");
+function salvaSnap(){const now={ped:{},ins:{}};(D.ped||[]).forEach(p=>{now.ped[p.id]={s:p.status,d:p.data_entrega||"",f:p.frete==null?"":String(p.frete)}});(D.ins||[]).forEach(i=>{now.ins[i.id]={p:String(i.preco==null?"":i.preco)}});try{localStorage.setItem(ALK,JSON.stringify(now))}catch(e){}}
+function renderAlertas(){$("#alList").innerHTML=(window.__alertas||[]).map(a=>'<p class="al al-'+a.t+'">'+a.m+'</p>').join("")}
+async function checkAlertas(){
+ const snap=(()=>{try{return JSON.parse(localStorage.getItem(ALK)||"null")}catch(e){return null}})();
+ const al=[];
+ (D.ped||[]).forEach(p=>{const o=snap&&snap.ped?snap.ped[p.id]:null;
+  if(snap&&!o)al.push({t:"novo",m:"Pedido novo: <b>"+esc(p.codigo)+"</b>"});
+  else if(o){
+   if(o.s!==p.status)al.push({t:p.status==="cancelado"?"canc":"status",m:"<b>"+esc(p.codigo)+"</b>: "+(STL[o.s]||esc(o.s))+" \u2192 "+(STL[p.status]||esc(p.status))});
+   else if(o.d!==(p.data_entrega||""))al.push({t:"alt",m:"<b>"+esc(p.codigo)+"</b>: entrega agora em "+fmtD(p.data_entrega)});
+   else if(o.f!==(p.frete==null?"":String(p.frete)))al.push({t:"alt",m:"<b>"+esc(p.codigo)+"</b>: frete alterado"});
+  }});
+ (D.ins||[]).forEach(i=>{const mn=Number(i.minimo)||0;if(mn>0&&Number(i.quantidade)<=mn)al.push({t:"est",m:"Estoque baixo: <b>"+esc(i.nome)+"</b> ("+i.quantidade+" "+(i.unidade||"")+" \u00b7 m\u00ednimo "+mn+")"})});
+ let cx=[];try{const r=await sb.from("caixa_lancamentos").select("tipo,categoria,valor,data");if(!r.error&&r.data)cx=r.data}catch(e){}
+ if(cx.length){
+  const cur=new Date(),cm=cur.toLocaleDateString("sv").slice(0,7),pm=new Date(cur.getFullYear(),cur.getMonth()-1,1).toLocaleDateString("sv").slice(0,7);
+  let a=0,b=0;cx.forEach(l=>{if(l.tipo==="saida"&&l.categoria==="insumos"&&l.data){const mm=String(l.data).slice(0,7);if(mm===cm)a+=Number(l.valor)||0;else if(mm===pm)b+=Number(l.valor)||0}});
+  if(b>0&&a>b)al.push({t:"custo",m:"Gastos com insumos em "+cm.split("-").reverse().join("/")+" ("+alBrl(a)+") j\u00e1 passaram o m\u00eas passado inteiro ("+alBrl(b)+")"});
+ }
+ salvaSnap();
+ window.__alertas=al;
+ $("#alN").textContent=al.length?"("+al.length+")":"";
+ $("#alBell").hidden=!al.length;
+ if(al.length){renderAlertas();$("#aldlg").showModal()}
+}
+$("#alBell").onclick=()=>{renderAlertas();$("#aldlg").showModal()};
+$("#alOk").onclick=()=>$("#aldlg").close();
+$("#aldlg").addEventListener("click",e=>{const r=$("#aldlg").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("#aldlg").close()});
 if(sb)sb.auth.getSession().then(({data})=>{if(data.session)entrar(data.session.user)});
 </script>
 <script>
@@ -815,7 +858,7 @@ $("#buSave").onclick=async()=>{
  const u=await sb.from("insumos").update({quantidade:r3(Number(it.quantidade)+q)}).eq("id",it.id);
  if(u.error){$("#buErr").textContent="Não consegui atualizar o estoque.";return}
  const r=await sb.from("caixa_lancamentos").insert({tipo:"saida",categoria:"insumos",forma:$("#buForma").value,valor:v,data:$("#buData").value,descricao:`Compra: ${q} ${it.unidade} de ${it.nome}`,origem:"estoque"});
- if(r.error){$("#buErr").textContent="Estoque atualizado, mas não lancei no Caixa: "+msgErro(r.error);await load("ins");drawStock();return}
+ if(r.error){$("#buErr").textContent="Estoque atualizado, mas não lancei no Caixa: "+msgErro(r.error);await load("ins");drawStock();salvaSnap();return}
  $("#budlg").close();await load("ins");try{await load("cx")}catch(x){}drawStock();drawCx();
 };
 document.getElementById("eb").addEventListener("click",e=>{const b=e.target.closest("button[data-buy]");if(!b)return;e.stopPropagation();abreBu(+b.dataset.buy)},true);
